@@ -25,7 +25,7 @@ export function organizationSchema(language = "es") {
     name: "SaltySoulTrips",
     url: SITE,
     logo: `${SITE}/resto/logo.png`,
-    image: `${SITE}/resto/logoGoogle.png`,
+    image: `${SITE}/resto/og-saltysoultrips.jpg`,
     description: en
       ? "Tailor-made trips designed around you: personalised itineraries, accommodation and activities to any destination."
       : "Viajes a medida diseñados para ti: itinerarios personalizados, alojamientos y actividades a cualquier destino.",

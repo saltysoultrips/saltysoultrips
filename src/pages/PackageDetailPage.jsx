@@ -22,6 +22,7 @@ import MapPin from "lucide-react/dist/esm/icons/map-pin";
 import Compass from "lucide-react/dist/esm/icons/compass";
 import X from "lucide-react/dist/esm/icons/x";
 import Loader2 from "lucide-react/dist/esm/icons/loader-2";
+import { scrollToTop } from "../lib/boot";
 import ChevronDown from "lucide-react/dist/esm/icons/chevron-down";
 
 const Accordion = ({ title, children, defaultOpen = false }) => {
@@ -69,21 +70,15 @@ export default function PackageDetailPage() {
 
   // Scroll to top instantly when package slug changes
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
+    scrollToTop();
   }, [slug]);
 
   // Ensure scroll is at top once async content finishes loading and mounts
   useEffect(() => {
     if (!loading && pkg) {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
+      scrollToTop();
       requestAnimationFrame(() => {
-        window.scrollTo(0, 0);
-        document.documentElement.scrollTop = 0;
-        document.body.scrollTop = 0;
+        scrollToTop();
       });
     }
   }, [loading, pkg, slug]);

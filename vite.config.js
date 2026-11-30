@@ -13,11 +13,16 @@ export default defineConfig({
     // Optimize chunks
     rollupOptions: {
       output: {
-        manualChunks: {
-          // Separate vendor chunks for better caching
-          "react-vendor": ["react", "react-dom"],
-          "motion-vendor": ["framer-motion"],
-          "form-vendor": ["react-hook-form"],
+        // Separate vendor chunks (cached for a year, shared across pages).
+        // A function is used so sub-paths like react-dom/client are matched too.
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return undefined;
+          if (/node_modules[\\/](react|react-dom|scheduler)[\\/]/.test(id)) return "react-vendor";
+          if (/node_modules[\\/](react-router|react-router-dom|@remix-run)[\\/]/.test(id)) return "router-vendor";
+          if (/node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/.test(id)) return "motion-vendor";
+          if (/node_modules[\\/]react-hook-form[\\/]/.test(id)) return "form-vendor";
+          if (/node_modules[\\/](i18next|react-i18next|react-helmet-async|react-fast-compare|invariant|shallowequal)[\\/]/.test(id)) return "app-vendor";
+          return undefined;
         },
       },
     },

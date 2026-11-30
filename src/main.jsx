@@ -6,8 +6,10 @@ import App from "./App";
 import "./index.css";
 import "./i18n";
 import RouteLanguage from "./components/RouteLanguage";
+import { prepareBoot } from "./lib/boot";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+// Keeps the prerendered HTML on screen until React has the full page ready.
+ReactDOM.createRoot(prepareBoot()).render(
   <React.StrictMode>
     <HelmetProvider>
       <BrowserRouter>

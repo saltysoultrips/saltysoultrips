@@ -92,6 +92,34 @@
       }
     },
     {
+      "src": "^/en/blog/libertad-sobre-ruedas-como-ahorrar-en-el-alquiler-de-coche-este-2026/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/en/blog/freedom-on-wheels-how-to-save-on-car-rental-in-2026"
+      }
+    },
+    {
+      "src": "^/blog/freedom-on-wheels-how-to-save-on-car-rental-in-2026/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/en/blog/freedom-on-wheels-how-to-save-on-car-rental-in-2026"
+      }
+    },
+    {
+      "src": "^/en/blog/tailandia-vs-bali/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/en/blog/thailand-vs-bali"
+      }
+    },
+    {
+      "src": "^/blog/thailand-vs-bali/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/en/blog/thailand-vs-bali"
+      }
+    },
+    {
       "src": "^/en/blog/nueva-york-en-navidad-cuanto-cuesta-y-que-merece-la-pena/?$",
       "status": 301,
       "headers": {
@@ -106,6 +134,20 @@
       }
     },
     {
+      "src": "^/en/blog/lo-que-me-hubiese-gustado-saber-antes-de-viajar-a-maldivas/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/en/blog/what-i-wish-i-had-known-before-travelling-to-the-maldives"
+      }
+    },
+    {
+      "src": "^/blog/what-i-wish-i-had-known-before-travelling-to-the-maldives/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/en/blog/what-i-wish-i-had-known-before-travelling-to-the-maldives"
+      }
+    },
+    {
       "src": "^/en/blog/maldivas-sin-gastar-una-fortuna-el-secreto-de-las-islas-locales/?$",
       "status": 301,
       "headers": {
@@ -117,6 +159,20 @@
       "status": 301,
       "headers": {
         "Location": "/en/blog/maldives-without-breaking-the-bank-the-secret-of-local-islands"
+      }
+    },
+    {
+      "src": "^/en/blog/curso-de-buceo-en-koh-tao/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/en/blog/diving-course-in-koh-tao"
+      }
+    },
+    {
+      "src": "^/blog/diving-course-in-koh-tao/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/en/blog/diving-course-in-koh-tao"
       }
     },
     {

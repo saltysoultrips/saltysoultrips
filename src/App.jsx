@@ -32,6 +32,7 @@ const BlogPost = lazy(() => import("./pages/blog/BlogPost"));
 
 // Cookie Consent
 import CookieConsent from "./components/ui/CookieConsent";
+import { scrollToTop } from "./lib/boot";
 
 // Simple loading fallback
 const LoadingFallback = () => (
@@ -52,9 +53,7 @@ function ScrollToTop() {
     const html = document.documentElement;
     const prev = html.style.scrollBehavior;
     html.style.scrollBehavior = 'auto';
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
+    scrollToTop();
     requestAnimationFrame(() => {
       html.style.scrollBehavior = prev || '';
     });
@@ -69,9 +68,7 @@ function ScrollToTopWrapper({ children }) {
     const html = document.documentElement;
     const prev = html.style.scrollBehavior;
     html.style.scrollBehavior = 'auto';
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
+    scrollToTop();
     requestAnimationFrame(() => {
       html.style.scrollBehavior = prev || '';
     });

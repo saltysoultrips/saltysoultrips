@@ -5,11 +5,13 @@ import { useTranslation } from "react-i18next";
  * Componente para manejar meta tags dinámicos usando react-helmet-async
  * Compatible con React 19 y multilenguaje (SEO internacional)
  */
+const DEFAULT_OG_IMAGE = "https://www.saltysoultrips.com/resto/og-saltysoultrips.jpg";
+
 export default function SEOHead({
   title,
   description,
   canonicalUrl,
-  ogImage = "https://www.saltysoultrips.com/resto/logoGoogle.png",
+  ogImage,
   ogImageWidth,
   ogImageHeight,
   ogType = "website",
@@ -18,6 +20,12 @@ export default function SEOHead({
   enUrl,
   noIndex = false,
 }) {
+  // Pages without their own photo share the 1200x630 brand image.
+  if (!ogImage) {
+    ogImage = DEFAULT_OG_IMAGE;
+    ogImageWidth = 1200;
+    ogImageHeight = 630;
+  }
   const { i18n } = useTranslation();
   const lang = i18n.language || "es";
   const locale = lang === "en" ? "en_US" : "es_ES";
