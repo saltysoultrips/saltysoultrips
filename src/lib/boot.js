@@ -47,9 +47,18 @@ export function prepareBoot() {
     "position:fixed;inset:0;overflow:hidden;visibility:hidden;pointer-events:none;z-index:-1;";
   root.after(app);
 
+  // The heading must exist and be fully opaque (entrance animations finished),
+  // otherwise the swap would briefly show a fading/invisible title.
+  const headingVisible = () => {
+    const h1 = app.querySelector("h1");
+    if (!h1) return false;
+    for (let el = h1; el && el !== app; el = el.parentElement)
+      if (getComputedStyle(el).opacity !== "1") return false;
+    return true;
+  };
   const isReady = () =>
     pending.count === 0 &&
-    app.querySelector("h1") &&
+    headingVisible() &&
     !app.querySelector('[data-loading="true"]');
 
   let stableSince = 0;
