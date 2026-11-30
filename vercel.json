@@ -176,6 +176,160 @@
       }
     },
     {
+      "src": "^/paquetes/euskadi-8-dias/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinos/viajes-al-pais-vasco"
+      }
+    },
+    {
+      "src": "^/packages/euskadi-8-dias/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinations/travel-to-the-basque-country"
+      }
+    },
+    {
+      "src": "^/paquetes/galicia-rias-baixas-8-dias/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinos/viajes-a-galicia"
+      }
+    },
+    {
+      "src": "^/packages/galicia-rias-baixas-8-dias/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinations/travel-to-galicia"
+      }
+    },
+    {
+      "src": "^/paquetes/cataluna-7-dias/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinos/viajes-a-barcelona"
+      }
+    },
+    {
+      "src": "^/packages/cataluna-7-dias/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinations/travel-to-barcelona"
+      }
+    },
+    {
+      "src": "^/paquetes/andalucia-7-dias-desde-canarias/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinos/viajes-a-andalucia"
+      }
+    },
+    {
+      "src": "^/packages/andalucia-7-dias-desde-canarias/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinations/travel-to-andalusia"
+      }
+    },
+    {
+      "src": "^/paquetes/riviera-mexicana-los-angeles-en-crucero/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinos/viajes-a-mexico"
+      }
+    },
+    {
+      "src": "^/packages/riviera-mexicana-los-angeles-en-crucero/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinations/travel-to-mexico"
+      }
+    },
+    {
+      "src": "^/paquetes/brasil/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinos/viajes-a-brasil"
+      }
+    },
+    {
+      "src": "^/packages/brasil/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinations/travel-to-brazil"
+      }
+    },
+    {
+      "src": "^/paquetes/dubai-mauricio/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinos/viajes-a-dubai"
+      }
+    },
+    {
+      "src": "^/packages/dubai-mauricio/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinations/travel-to-dubai"
+      }
+    },
+    {
+      "src": "^/paquetes/estambul/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinos/viajes-a-turquia"
+      }
+    },
+    {
+      "src": "^/packages/estambul/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinations/travel-to-turkey"
+      }
+    },
+    {
+      "src": "^/paquetes/este-canadiense/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinos/viajes-a-canada"
+      }
+    },
+    {
+      "src": "^/packages/este-canadiense/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinations/travel-to-canada"
+      }
+    },
+    {
+      "src": "^/paquetes/india-triangulo/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinos/viajes-a-india"
+      }
+    },
+    {
+      "src": "^/packages/india-triangulo/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinations/travel-to-india"
+      }
+    },
+    {
+      "src": "^/paquetes/praga/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinos/viajes-a-praga"
+      }
+    },
+    {
+      "src": "^/packages/praga/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinations/travel-to-prague"
+      }
+    },
+    {
       "src": "^/(.+)/$",
       "status": 308,
       "headers": {

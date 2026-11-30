@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { client, urlFor } from "../../lib/sanity";
 import { getPackageCountries } from "../../data/countryMap";
-import { postPath, hasEnglishPost, destinationPath, hasEnglishDestination } from "../../lib/routes";
+import { postPath, hasEnglishPost, destinationPath, hasEnglishDestination, ACTIVE_PACKAGE } from "../../lib/routes";
 import { findDestinationsFor, pickLang } from "../../lib/destinations";
 
 const asArray = (v) => (Array.isArray(v) ? v : v ? [v] : []);
@@ -38,7 +38,7 @@ export default function RelatedPackages({ pkg, isEn }) {
     client
       .fetch(
         `{
-          "packages": *[_type == "package" && defined(slug.current) && slug.current != $slug]{
+          "packages": *[_type == "package" && defined(slug.current) && slug.current != $slug && ${ACTIVE_PACKAGE}]{
             _id, "id": slug.current, title, title_en, continent, country, country_en,
             countries, countries_en, priceInfo, priceInfo_en, image
           },

@@ -8,8 +8,7 @@ import {
   hasEnglishPost,
   englishPostSlug,
   destinationPath,
-  hasEnglishDestination,
-} from "../../lib/routes";
+  hasEnglishDestination, ACTIVE_PACKAGE } from "../../lib/routes";
 import { findDestinationsFor } from "../../lib/destinations";
 import { clampText } from "../../lib/packageSeo";
 import { getPackageCountries } from "../../data/countryMap";
@@ -165,7 +164,7 @@ export default function BlogPost() {
     let active = true;
     client
       .fetch(
-        '*[_type == "package" && defined(slug.current)]{"id": slug.current, title, title_en, country, country_en, countries, countries_en}',
+        `*[_type == "package" && defined(slug.current) && ${ACTIVE_PACKAGE}]{"id": slug.current, title, title_en, country, country_en, countries, countries_en}`,
       )
       .then((packages) => {
         if (!active) return;

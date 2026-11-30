@@ -13,6 +13,14 @@ export const packageSchema = defineType({
   ],
   fields: [
     defineField({
+      name: 'validUntil',
+      title: 'Válido hasta (última salida)',
+      type: 'date',
+      options: {dateFormat: 'DD/MM/YYYY'},
+      description:
+        'Para paquetes con salida fija (por ejemplo, de otra agencia): fecha de la última salida. Al día siguiente el paquete se retira solo de la web y su URL lleva a la guía del destino. Déjalo VACÍO si el viaje es vuestro y se puede repetir: así no caduca nunca. Para recuperar un paquete retirado, borra esta fecha y publica.',
+    }),
+    defineField({
       name: 'priceAmount',
       title: 'Precio numérico (EUR)',
       type: 'number',
@@ -212,4 +220,21 @@ export const packageSchema = defineType({
       fieldset: 'seo',
     }),
   ],
+  preview: {
+    select: {title: 'title', validUntil: 'validUntil', media: 'image', price: 'priceInfo'},
+    prepare: ({title, validUntil, media, price}) => {
+      const today = new Date().toISOString().slice(0, 10)
+      const expired = validUntil && validUntil < today
+      const date = validUntil ? validUntil.split('-').reverse().join('/') : null
+      return {
+        title: `${expired ? '⛔ ' : ''}${title || 'Sin título'}`,
+        subtitle: expired
+          ? `Retirado de la web (última salida ${date})`
+          : date
+            ? `Hasta ${date} · ${price || ''}`
+            : `Sin caducidad · ${price || ''}`,
+        media,
+      }
+    },
+  },
 })

@@ -83,3 +83,60 @@ export const destinationPath = (d, language) =>
   language === "en" && hasEnglishDestination(d)
     ? `/destinations/${englishDestinationSlug(d)}`
     : `/destinos/${d.slug.current}`;
+
+// ---- Package expiry -------------------------------------------------------
+// Packages with a fixed departure have `validUntil` (last departure date).
+// They stay live through that day and are retired from the next day on.
+// GROQ fragment to keep only active packages in queries:
+export const ACTIVE_PACKAGE =
+  '(!defined(validUntil) || dateTime(validUntil + "T23:59:59Z") >= dateTime(now()))';
+export const todayISO = () => new Date().toISOString().slice(0, 10);
+export const isExpiredPackage = (pkg, today = todayISO()) =>
+  Boolean(pkg?.validUntil && pkg.validUntil < today);
+
+// ---- Matching places in text (destinations <-> packages / posts) ----------
+export const placeWords = (s) =>
+  ` ${String(s || "")
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()} `;
+export const destinationTerms = (d) =>
+  [...(d.matchTerms || []), d.name, d.name_en]
+    .map(placeWords)
+    .filter((t) => t.trim().length >= 3);
+export const mentionsAny = (text, terms) => {
+  const haystack = placeWords(text);
+  return terms.some((t) => haystack.includes(t));
+};
+
+/**
+ * Best destination guide for a package: the destination named earliest in the
+ * package title wins ("Riviera Mexicana + Los Ángeles" -> México); otherwise
+ * the first one matching its countries. Returns null if none matches.
+ */
+export function bestDestinationFor(pkg, destinations, countries = []) {
+  const title = placeWords(`${pkg.title || ""} ${pkg.title_en || ""}`);
+  const countryText = placeWords(countries.join(" "));
+  let best = null;
+  let bestScore = Infinity;
+  for (const d of destinations) {
+    const terms = destinationTerms(d);
+    const titleIndex = Math.min(
+      ...terms.map((t) => title.indexOf(t)).filter((i) => i >= 0),
+      Infinity,
+    );
+    const score =
+      titleIndex !== Infinity
+        ? titleIndex
+        : terms.some((t) => countryText.includes(t))
+          ? 100000
+          : Infinity;
+    if (score < bestScore) {
+      best = d;
+      bestScore = score;
+    }
+  }
+  return best;
+}

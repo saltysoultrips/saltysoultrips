@@ -43,11 +43,20 @@ const shadowsLiveRoute = (route) => {
   if (hit) console.log(`Dropping redirect ${route.src}: ${hit} is now a live page`);
   return Boolean(hit);
 };
+// Package redirects are regenerated on every build from the expiry dates.
+const isGeneratedPackageRedirect = (route) =>
+  route.status === 301 && /^\^\/(paquetes|packages)\//.test(route.src || "");
 config.routes = [
   ...redirects,
   ...config.routes.filter(
     (route) =>
-      !route.headers?.Location?.startsWith("/en/blog/") && !shadowsLiveRoute(route),
+      !route.headers?.Location?.startsWith("/en/blog/") &&
+      !isGeneratedPackageRedirect(route) &&
+      !shadowsLiveRoute(route),
   ),
 ];
+if (manifest.retired?.length) {
+  console.log(`Retired packages (last departure passed): ${manifest.retired.length}`);
+  for (const r of manifest.retired) console.log(`  /paquetes/${r.slug} (${r.validUntil}) -> ${r.target}`);
+}
 fs.writeFileSync("vercel.json", JSON.stringify(config, null, 2) + "\n");

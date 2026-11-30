@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { ACTIVE_PACKAGE } from "../../lib/routes";
 import { Link } from "react-router-dom";
 import { client } from "../../lib/sanity";
 import Instagram from "lucide-react/dist/esm/icons/instagram";
@@ -39,7 +40,7 @@ export default function Footer() {
   React.useEffect(() => {
     const fetchFooterPackages = async () => {
       try {
-        const query = `*[_type == "package"] | order(_createdAt asc) [0...8] {
+        const query = `*[_type == "package" && ${ACTIVE_PACKAGE}] | order(_createdAt asc) [0...8] {
           "id": slug.current,
           title,
           title_en

@@ -23,6 +23,8 @@ import Compass from "lucide-react/dist/esm/icons/compass";
 import X from "lucide-react/dist/esm/icons/x";
 import Loader2 from "lucide-react/dist/esm/icons/loader-2";
 import { scrollToTop } from "../lib/boot";
+import { isExpiredPackage, destinationPath, bestDestinationFor } from "../lib/routes";
+import { fetchLiveDestinations } from "../lib/destinations";
 import ChevronDown from "lucide-react/dist/esm/icons/chevron-down";
 
 const Accordion = ({ title, children, defaultOpen = false }) => {
@@ -88,6 +90,23 @@ export default function PackageDetailPage() {
       try {
         const query = `*[_type == "package" && slug.current == $slug][0]`;
         const sanityPkg = await client.fetch(query, { slug });
+        if (sanityPkg && isExpiredPackage(sanityPkg)) {
+          // Fixed departure already gone: send the visitor to the destination
+          // guide (same target as the server-side 301 after the next build).
+          const lang = isEn ? "en" : "es";
+          const guide = bestDestinationFor(
+            sanityPkg,
+            await fetchLiveDestinations(),
+            [...getPackageCountries(sanityPkg, false), ...getPackageCountries(sanityPkg, true)],
+          );
+          const target = guide
+            ? destinationPath(guide, lang)
+            : isEn
+              ? "/packages"
+              : "/paquetes";
+          navigate(target, { replace: true });
+          return;
+        }
         if (sanityPkg) {
           setPkg(sanityPkg);
         } else {
@@ -101,7 +120,7 @@ export default function PackageDetailPage() {
       }
     };
     fetchPackage();
-  }, [slug, navigate]);
+  }, [slug, navigate, isEn]);
 
   const getPackageText = (field) => {
     if (!pkg) return "";
@@ -289,6 +308,7 @@ export default function PackageDetailPage() {
             price: seo.price,
             priceCurrency: "EUR",
             availability: "https://schema.org/InStock",
+            ...(pkg.validUntil ? { priceValidUntil: pkg.validUntil } : {}),
             url: `https://www.saltysoultrips.com/${isEn ? "packages" : "paquetes"}/${slug}`,
             seller: { "@id": ORG_ID },
           },

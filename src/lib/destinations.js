@@ -1,7 +1,14 @@
 import { useEffect, useState } from "react";
 import { client } from "./sanity";
 import { getPackageCountries } from "../data/countryMap";
-import { postPath, hasEnglishPost, isLiveDestination } from "./routes";
+import {
+  postPath,
+  hasEnglishPost,
+  isLiveDestination,
+  destinationTerms,
+  mentionsAny,
+  ACTIVE_PACKAGE,
+} from "./routes";
 
 export const DESTINATION_FIELDS = `_id, _updatedAt, showOnWeb, slug, slug_en, name, name_en,
   title, title_en, heroImage, matchTerms, region, continent, intro, intro_en, about, about_en,
@@ -24,23 +31,8 @@ export const esPrep = (prep, name) =>
 export const pickLang = (obj, field, en) =>
   (en && obj?.[`${field}_en`]) || obj?.[field];
 
-const words = (s) =>
-  ` ${String(s || "")
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim()} `;
-
-export const destinationTerms = (d) =>
-  [...(d.matchTerms || []), d.name, d.name_en]
-    .map(words)
-    .filter((t) => t.trim().length >= 3);
-
-const mentions = (text, terms) => {
-  const haystack = words(text);
-  return terms.some((t) => haystack.includes(t));
-};
+export { destinationTerms };
+const mentions = mentionsAny;
 
 let liveDestinationsPromise;
 /** Published destinations (cached for the session). */
@@ -79,7 +71,7 @@ export async function fetchDestinationLinks(d, lang) {
   const en = lang === "en";
   const terms = destinationTerms(d);
   const { packages, posts } = await client.fetch(`{
-    "packages": *[_type == "package" && defined(slug.current)]{
+    "packages": *[_type == "package" && defined(slug.current) && ${ACTIVE_PACKAGE}]{
       _id, "id": slug.current, title, title_en, country, country_en, countries,
       countries_en, priceInfo, priceInfo_en, shortDescription, shortDescription_en, image
     },

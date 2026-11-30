@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { ACTIVE_PACKAGE } from "../../lib/routes";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
@@ -17,7 +18,7 @@ export default function FeaturedPackages() {
   useEffect(() => {
     const fetchFeatured = async () => {
       try {
-        const query = `*[_type == "package"] | order(_createdAt asc) {
+        const query = `*[_type == "package" && ${ACTIVE_PACKAGE}] | order(_createdAt asc) {
           _id,
           "id": slug.current,
           title,

@@ -103,3 +103,17 @@ Cuatro artículos para publicar en las próximas semanas, pensados para captar b
 | Marzo de 2027 | Preparar el contenido de verano: Cerdeña, Grecia y Bali en julio-agosto |
 
 Cuando publiques cada artículo, solicita su indexación en Search Console (Inspeccionar URL → Solicitar indexación).
+
+---
+
+## Paquetes con fecha de caducidad (para Ángela)
+
+Desde el 30 de noviembre de 2026, cada paquete tiene el campo **«Válido hasta (última salida)»** en Sanity:
+
+- **Paquete de otra agencia con salida fija:** pon la fecha de la última salida. Al día siguiente la web lo retira sola: desaparece de listados, guías y sitemap, y su URL lleva a la guía de su destino.
+- **Paquete vuestro que se puede repetir:** deja el campo **vacío**. Así no caduca nunca.
+- **Recuperar un paquete retirado:** borra la fecha (o pon una nueva) y pulsa Publish. Vuelve a su misma URL.
+
+En el Studio, los paquetes retirados aparecen con ⛔ y el texto «Retirado de la web».
+
+**Por revisar:** al aplicarlo se trataron todos los paquetes con fecha como de otra agencia. Revisa los que se han retirado (Brasil, Praga, Estambul, Este Canadiense, India & Safari, Dubái & Mauricio, Riviera Mexicana, Andalucía, Cataluña, Euskadi y Galicia) y los de Navidad, que se retiran en diciembre. **Si alguno es vuestro, vacía su fecha.**
