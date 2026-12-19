@@ -71,6 +71,16 @@ export async function buildManifest() {
       lastmod: p._updatedAt,
     });
   }
+  // Keep the original links working after the Aragón package was renamed.
+  for (const prefix of ["/paquetes/", "/packages/"]) {
+    const source = prefix + "aragon-en-tren-7-dias-2027";
+    const current = prefix + "aragon-de-norte-a-sur-en-tren";
+    const isLive = (path) => entries.some(e => e.es === path || e.en === path);
+    const target = isLive(current) ? current :
+      packageRedirects.find(r => r.source === current)?.target;
+    if (target && !isLive(source) && !packageRedirects.some(r => r.source === source))
+      packageRedirects.push({ source, target });
+  }
   for (const p of result.posts)
     entries.push({
       es: postPath(p, "es"),

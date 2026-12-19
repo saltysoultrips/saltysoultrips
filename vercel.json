@@ -428,6 +428,20 @@
       }
     },
     {
+      "src": "^/paquetes/aragon-en-tren-7-dias-2027/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/paquetes/aragon-de-norte-a-sur-en-tren"
+      }
+    },
+    {
+      "src": "^/packages/aragon-en-tren-7-dias-2027/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/packages/aragon-de-norte-a-sur-en-tren"
+      }
+    },
+    {
       "src": "^/(.+)/$",
       "status": 308,
       "headers": {
