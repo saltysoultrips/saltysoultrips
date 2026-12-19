@@ -57,6 +57,20 @@
       }
     },
     {
+      "src": "^/en/blog/12-meses-12-destinos-donde-viajar-en-cada-mes-de-2027/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/en/blog/12-months-12-destinations-where-to-travel-each-month-in-2027"
+      }
+    },
+    {
+      "src": "^/blog/12-months-12-destinations-where-to-travel-each-month-in-2027/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/en/blog/12-months-12-destinations-where-to-travel-each-month-in-2027"
+      }
+    },
+    {
       "src": "^/en/blog/que-hacer-en-cerdena-mejores-actividades-excursiones/?$",
       "status": 301,
       "headers": {
@@ -173,6 +187,20 @@
       "status": 301,
       "headers": {
         "Location": "/en/blog/diving-course-in-koh-tao"
+      }
+    },
+    {
+      "src": "^/paquetes/malaga-diciembre-2026/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinos/viajes-a-andalucia"
+      }
+    },
+    {
+      "src": "^/packages/malaga-diciembre-2026/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinations/travel-to-andalusia"
       }
     },
     {
@@ -302,6 +330,20 @@
       }
     },
     {
+      "src": "^/paquetes/estrasburgo-alsacia/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinos/viajes-a-francia"
+      }
+    },
+    {
+      "src": "^/packages/estrasburgo-alsacia/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinations/travel-to-france"
+      }
+    },
+    {
       "src": "^/paquetes/india-triangulo/?$",
       "status": 301,
       "headers": {
@@ -316,6 +358,48 @@
       }
     },
     {
+      "src": "^/paquetes/madeira/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinos/viajes-a-portugal"
+      }
+    },
+    {
+      "src": "^/packages/madeira/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinations/travel-to-portugal"
+      }
+    },
+    {
+      "src": "^/paquetes/nueva-york-navidad/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinos/viajes-a-nueva-york"
+      }
+    },
+    {
+      "src": "^/packages/nueva-york-navidad/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinations/travel-to-new-york"
+      }
+    },
+    {
+      "src": "^/paquetes/paris/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinos/viajes-a-francia"
+      }
+    },
+    {
+      "src": "^/packages/paris/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinations/travel-to-france"
+      }
+    },
+    {
       "src": "^/paquetes/praga/?$",
       "status": 301,
       "headers": {
@@ -324,6 +408,20 @@
     },
     {
       "src": "^/packages/praga/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinations/travel-to-prague"
+      }
+    },
+    {
+      "src": "^/paquetes/praga-viena/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinos/viajes-a-praga"
+      }
+    },
+    {
+      "src": "^/packages/praga-viena/?$",
       "status": 301,
       "headers": {
         "Location": "/destinations/travel-to-prague"
