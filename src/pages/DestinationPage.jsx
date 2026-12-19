@@ -110,7 +110,11 @@ export default function DestinationPage() {
   const bestMonths = pickLang(dest.bestTime, "months", en);
   const bestReason = pickLang(dest.bestTime, "reason", en);
   const idealDays = t("idealDays");
-  const budget = t("budget");
+  // Legacy guides end with hard-coded fares. Live fares are shown on the cards.
+  const budget = t("budget")?.replace(
+    /\n\n(?:Nuestros? paquetes?\b|Our [^\n]*?\bpackages?\b)[^\n]*€[^\n]*\s*$/i,
+    "",
+  );
   const highlights = (dest.highlights || []).filter((h) => h?.title);
   const routes = (dest.routes || []).filter((r) => r?.title && r?.description);
   const faqs = (dest.faqs || []).filter((f) => f?.question && f?.answer);
@@ -292,7 +296,7 @@ export default function DestinationPage() {
           {links === null && <div data-loading="true" className="mt-14 h-10" />}
 
           {links?.packages.length > 0 && (
-            <Section title={en ? `Our trips to ${name}` : `Nuestros viajes ${esPrep("a", name)}`}>
+            <Section title={en ? `Related packages for ${name}` : `Paquetes relacionados ${esPrep("con", name)}`}>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {links.packages.map((p) => (
                   <Link

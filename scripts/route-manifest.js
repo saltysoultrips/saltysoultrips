@@ -22,9 +22,9 @@ const guideForPackage = (pkg, destinations) =>
 
 export async function buildManifest() {
   const query = `{
-    "packages": *[_type == "package" && defined(slug.current)]{slug,title,title_en,longDescription_en,country,country_en,countries,countries_en,validUntil,_updatedAt},
+    "packages": *[_type == "package" && defined(slug.current)]{destinations,slug,title,title_en,longDescription_en,country,country_en,countries,countries_en,validUntil,_updatedAt},
     "posts": *[_type == "post" && defined(slug.current)]{slug,slug_en,title_en,content_en,_updatedAt},
-    "destinations": *[_type == "destination" && showOnWeb == true]{showOnWeb,slug,slug_en,name,name_en,matchTerms,intro,intro_en,about_en,_updatedAt}
+    "destinations": *[_type == "destination" && showOnWeb == true]{_id,showOnWeb,slug,slug_en,name,name_en,matchTerms,intro,intro_en,about_en,_updatedAt}
   }`;
   const response = await fetch(
     `https://wzn5s2a9.api.sanity.io/v2024-02-18/data/query/production?query=${encodeURIComponent(query)}`,

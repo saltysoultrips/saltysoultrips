@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { client, urlFor } from "../../lib/sanity";
 import { getPackageCountries } from "../../data/countryMap";
-import { postPath, hasEnglishPost, destinationPath, hasEnglishDestination, ACTIVE_PACKAGE } from "../../lib/routes";
-import { findDestinationsFor, pickLang } from "../../lib/destinations";
+import { postPath, hasEnglishPost, destinationPath, hasEnglishDestination, packageMatchesGuide, ACTIVE_PACKAGE } from "../../lib/routes";
+import { fetchLiveDestinations, pickLang } from "../../lib/destinations";
 
 const asArray = (v) => (Array.isArray(v) ? v : v ? [v] : []);
 const norm = (s) =>
@@ -23,9 +23,12 @@ export default function RelatedPackages({ pkg, isEn }) {
 
   useEffect(() => {
     let active = true;
-    const text = [pkg.title, pkg.title_en, ...getPackageCountries(pkg, false), ...getPackageCountries(pkg, true)].join(" ");
-    findDestinationsFor(text).then((list) => {
-      if (active) setGuides(list.filter((d) => (isEn ? hasEnglishDestination(d) : true)).slice(0, 2));
+    const countries = [...getPackageCountries(pkg, false), ...getPackageCountries(pkg, true)];
+    const ids = (pkg.destinations || []).map(ref => ref._ref);
+    fetchLiveDestinations().then((list) => {
+      if (active) setGuides(list
+        .filter(d => (!isEn || hasEnglishDestination(d)) && packageMatchesGuide(pkg, d, countries))
+        .sort((a, b) => ids.indexOf(a._id) - ids.indexOf(b._id)));
     });
     return () => {
       active = false;
@@ -39,7 +42,7 @@ export default function RelatedPackages({ pkg, isEn }) {
       .fetch(
         `{
           "packages": *[_type == "package" && defined(slug.current) && slug.current != $slug && ${ACTIVE_PACKAGE}]{
-            _id, "id": slug.current, title, title_en, continent, country, country_en,
+            _id, destinations, type, "id": slug.current, title, title_en, continent, country, country_en,
             countries, countries_en, priceInfo, priceInfo_en, image
           },
           "posts": *[_type == "post" && defined(slug.current)] | order(date desc){
@@ -52,11 +55,16 @@ export default function RelatedPackages({ pkg, isEn }) {
         if (!active) return;
         const myCountries = getPackageCountries(pkg, false).map(norm);
         const myContinents = asArray(pkg.continent);
+        const ids = (pkg.destinations || []).map(ref => ref._ref);
+        const types = asArray(pkg.type);
         const score = (p) => {
           const countries = getPackageCountries(p, false).map(norm);
-          if (countries.some((c) => myCountries.includes(c))) return 2;
-          if (asArray(p.continent).some((c) => myContinents.includes(c))) return 1;
-          return 0;
+          const shared = (p.destinations || []).filter(ref => ids.includes(ref._ref));
+          const primary = ids.length && ids[0] === p.destinations?.[0]?._ref;
+          return (primary ? 100 : 0) + shared.length * 40
+            + (countries.some(c => myCountries.includes(c)) ? 16 : 0)
+            + asArray(p.type).filter(t => types.includes(t)).length * 2
+            + Number(asArray(p.continent).some(c => myContinents.includes(c)));
         };
         const ranked = packages
           .map((p) => ({ p, s: score(p) }))
@@ -96,7 +104,7 @@ export default function RelatedPackages({ pkg, isEn }) {
       {related.length > 0 && (
         <>
           <h2 className="text-2xl md:text-3xl font-serif text-brand-dark mb-6">
-            {isEn ? "Similar trips" : "Viajes similares"}
+            {isEn ? "Related packages" : "Paquetes relacionados"}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {related.map((p) => (

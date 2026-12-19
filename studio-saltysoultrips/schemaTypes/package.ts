@@ -1,4 +1,4 @@
-import {defineField, defineType} from 'sanity'
+import {defineField, defineType, isReference} from 'sanity'
 
 export const packageSchema = defineType({
   name: 'package',
@@ -12,6 +12,24 @@ export const packageSchema = defineType({
     },
   ],
   fields: [
+    defineField({
+      name: 'destinations',
+      title: 'Guías de destino',
+      type: 'array',
+      description: 'Elige primero el destino principal. Si falta una guía, créala desde aquí y publícala en ambos idiomas antes de publicar el paquete.',
+      of: [{type: 'reference', to: [{type: 'destination'}], options: {filter: 'showOnWeb == true'}}],
+      validation: (rule) => rule.required().min(1).unique().custom(async (refs, context) => {
+        if (!refs?.length) return 'Vincula al menos un destino.'
+        const ids = refs.filter(isReference).map((item) => item._ref)
+        if (ids.length !== refs.length) return 'Revisa los destinos seleccionados.'
+        const client = context.getClient({apiVersion: '2025-02-19'}).withConfig({perspective: 'published'})
+        const count = await client.fetch(
+          'count(*[_type == "destination" && _id in $ids && showOnWeb == true && length(slug.current) > 0 && length(name) > 0 && length(intro) > 0 && length(name_en) > 0 && length(intro_en) > 0 && count(about_en) > 0])',
+          {ids},
+        )
+        return count === ids.length || 'Publica las guías en español e inglés y activa «Publicar en la web».'
+      }),
+    }),
     defineField({
       name: 'validUntil',
       title: 'Válido hasta (última salida)',

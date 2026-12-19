@@ -7,6 +7,7 @@ import {
   isLiveDestination,
   destinationTerms,
   mentionsAny,
+  packageMatchesGuide,
   ACTIVE_PACKAGE,
 } from "./routes";
 
@@ -17,6 +18,7 @@ export const DESTINATION_FIELDS = `_id, _updatedAt, showOnWeb, slug, slug_en, na
 
 // Spanish place names that take the article ("viajes al País Vasco").
 const WITH_ARTICLE = new Set(["País Vasco"]);
+const FEMININE_ARTICLE = new Set(["Costa del Sol", "Ribeira Sacra"]);
 /** "a" + name → "a Japón" / "al País Vasco"; "en" + name → "en el País Vasco". */
 export const esPrep = (prep, name) =>
   WITH_ARTICLE.has(name)
@@ -25,7 +27,7 @@ export const esPrep = (prep, name) =>
       : prep === "de"
         ? `del ${name}`
         : `${prep} el ${name}`
-    : `${prep} ${name}`;
+    : `${prep} ${FEMININE_ARTICLE.has(name) ? "la " : ""}${name}`;
 
 /** Bilingual field picker with Spanish fallback. */
 export const pickLang = (obj, field, en) =>
@@ -72,7 +74,7 @@ export async function fetchDestinationLinks(d, lang) {
   const terms = destinationTerms(d);
   const { packages, posts } = await client.fetch(`{
     "packages": *[_type == "package" && defined(slug.current) && ${ACTIVE_PACKAGE}]{
-      _id, "id": slug.current, title, title_en, country, country_en, countries,
+      _id, destinations, "id": slug.current, title, title_en, country, country_en, countries,
       countries_en, priceInfo, priceInfo_en, shortDescription, shortDescription_en, image
     },
     "posts": *[_type == "post" && defined(slug.current)] | order(date desc){
@@ -81,15 +83,10 @@ export async function fetchDestinationLinks(d, lang) {
   }`);
   return {
     packages: packages.filter((p) =>
-      mentions(
-        [
-          p.title,
-          p.title_en,
-          ...getPackageCountries(p, false),
-          ...getPackageCountries(p, true),
-        ].join(" "),
-        terms,
-      ),
+      packageMatchesGuide(p, d, [
+        ...getPackageCountries(p, false),
+        ...getPackageCountries(p, true),
+      ]),
     ),
     posts: posts
       .filter((p) => (en ? hasEnglishPost(p) : true))

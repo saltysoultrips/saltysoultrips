@@ -235,14 +235,14 @@
       "src": "^/paquetes/cataluna-7-dias/?$",
       "status": 301,
       "headers": {
-        "Location": "/destinos/viajes-a-barcelona"
+        "Location": "/destinos/viajes-a-cataluna"
       }
     },
     {
       "src": "^/packages/cataluna-7-dias/?$",
       "status": 301,
       "headers": {
-        "Location": "/destinations/travel-to-barcelona"
+        "Location": "/destinations/travel-to-catalonia"
       }
     },
     {

@@ -111,12 +111,23 @@ export const mentionsAny = (text, terms) => {
   return terms.some((t) => haystack.includes(t));
 };
 
+// Explicit links take precedence over place names in legacy titles.
+export function packageMatchesGuide(pkg, guide, countries = []) {
+  if (pkg.destinations?.length)
+    return pkg.destinations.some(ref => ref._ref === guide._id);
+  return mentionsAny([pkg.title, pkg.title_en, ...countries].join(" "), destinationTerms(guide));
+}
+
 /**
  * Best destination guide for a package: the destination named earliest in the
  * package title wins ("Riviera Mexicana + Los Ángeles" -> México); otherwise
  * the first one matching its countries. Returns null if none matches.
  */
 export function bestDestinationFor(pkg, destinations, countries = []) {
+  for (const ref of pkg.destinations || []) {
+    const guide = destinations.find(d => d._id === ref._ref);
+    if (guide) return guide;
+  }
   const title = placeWords(`${pkg.title || ""} ${pkg.title_en || ""}`);
   const countryText = placeWords(countries.join(" "));
   let best = null;
