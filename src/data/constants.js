@@ -15,6 +15,8 @@ export const packageTypes = [
   { id: "relax", label: { es: "Relax", en: "Relax" } },
   { id: "luna-de-miel", label: { es: "Luna de Miel", en: "Honeymoon" } },
   { id: "cultural", label: { es: "Cultural", en: "Cultural" } },
+  { id: "tren", label: { es: "En tren", en: "Rail travel" } },
+  { id: "circuito", label: { es: "Circuito organizado", en: "Organised tour" } },
   { id: "familia", label: { es: "Familia", en: "Family" } },
   { id: "parques", label: { es: "Parques Temáticos", en: "Theme Parks" } },
   { id: "escapada-navidena", label: { es: "Escapada Navideña", en: "Christmas Getaway" } },

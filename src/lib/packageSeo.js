@@ -63,7 +63,8 @@ export function packageSeo(pkg, language = "es") {
   // Descriptions are built from the visible price only: the CMS seoDescription
   // fields contain stale prices/durations and are not used until reviewed.
   // Do not infer duration or inclusions from free-text itineraries.
-  const description = clampText(
+  const reviewed = pkg.seoReviewed && (en ? pkg.seoDescription_en : pkg.seoDescription)?.trim();
+  const description = reviewed ? clampText(reviewed + pricePart, 158) : clampText(
     en
       ? `Trip to ${title}.${pricePart} Tailor-made proposal with dates, availability and what's included. Free quote.`
       : `Viaje a ${title}.${pricePart} Propuesta a medida con fechas, disponibilidad y qué incluye. Presupuesto gratis.`,

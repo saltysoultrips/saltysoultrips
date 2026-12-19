@@ -117,6 +117,8 @@ export const packageSchema = defineType({
           {title: 'Relax', value: 'relax'},
           {title: 'Luna de Miel', value: 'luna-de-miel'},
           {title: 'Cultural', value: 'cultural'},
+          {title: 'En tren', value: 'tren'},
+          {title: 'Circuito organizado', value: 'circuito'},
           {title: 'Familia', value: 'familia'},
           {title: 'Parques Temáticos', value: 'parques'},
           {title: 'Escapada Navideña', value: 'escapada-navidena'},
@@ -205,6 +207,13 @@ export const packageSchema = defineType({
       title: 'SEO Title (EN)',
       type: 'string',
       fieldset: 'seo',
+    }),
+    defineField({
+      name: 'seoReviewed',
+      title: 'Usar descripciones SEO revisadas (ES y EN)',
+      type: 'boolean',
+      fieldset: 'seo',
+      description: 'Verifica los datos en ambos idiomas antes de activar. El precio se añade automáticamente.',
     }),
     defineField({
       name: 'seoDescription',

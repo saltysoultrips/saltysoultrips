@@ -17,6 +17,8 @@ import Search from "lucide-react/dist/esm/icons/search";
 import Loader2 from "lucide-react/dist/esm/icons/loader-2";
 
 const MotionLink = motion.create(Link);
+const searchable = (text) =>
+  text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 export default function Packages() {
   const { t, i18n } = useTranslation();
@@ -146,16 +148,13 @@ export default function Packages() {
         ? pkg.type.includes(selectedType)
         : pkg.type === selectedType);
 
-    const searchLower = searchQuery.toLowerCase();
-    const title = getPackageText(pkg, "title").toLowerCase();
-    const shortDesc = getPackageText(pkg, "shortDescription").toLowerCase();
-    const longDesc = getPackageText(pkg, "longDescription").toLowerCase();
-    const matchSearch =
-      searchQuery === "" ||
-      title.includes(searchLower) ||
-      shortDesc.includes(searchLower) ||
-      longDesc.includes(searchLower) ||
-      pkgCountries.some((c) => c.toLowerCase().includes(searchLower));
+    const searchLower = searchable(searchQuery.trim());
+    const matchSearch = !searchLower || [
+      getPackageText(pkg, "title"),
+      getPackageText(pkg, "shortDescription"),
+      getPackageText(pkg, "longDescription"),
+      ...pkgCountries,
+    ].some(text => searchable(text || "").includes(searchLower));
 
     return matchContinent && matchCountry && matchType && matchSearch;
   });
