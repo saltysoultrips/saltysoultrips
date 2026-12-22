@@ -37,21 +37,16 @@ const server = createServer((req, res) => {
   }
 });
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-let browser;
+// Each worker needs its own foreground page. Background tabs can suspend
+// animation frames used by Helmet to set the canonical URL.
 try {
-  browser = await puppeteer.launch(
-    process.env.VERCEL
-      ? {
-          args: chromium.args,
-          executablePath: await chromium.executablePath(),
-          headless: true,
-        }
-      : { headless: true },
-  );
+  const options = process.env.VERCEL
+    ? { args: chromium.args, executablePath: await chromium.executablePath(), headless: true }
+    : { headless: true };
   const queue = process.env.PRERENDER_ROUTES
     ? process.env.PRERENDER_ROUTES.split(",")
     : [...routes, "/404"];
-  async function render(route) {
+  async function render(browser, route) {
     const page = await browser.newPage();
     try {
       const cmsErrors = [];
@@ -122,10 +117,19 @@ try {
   }
   // Bound Chromium memory while rebuilding the catalogue after midnight.
   async function worker() {
-    while (queue.length) await render(queue.shift());
+    const browser = await puppeteer.launch(options);
+    try {
+      while (queue.length) await render(browser, queue.shift());
+    } catch (error) {
+      queue.length = 0;
+      throw error;
+    } finally {
+      await browser.close();
+    }
   }
-  await Promise.all(Array.from({ length: 3 }, worker));
+  const results = await Promise.allSettled(Array.from({ length: Math.min(2, queue.length) }, worker));
+  const failed = results.find(r => r.status === "rejected");
+  if (failed) throw failed.reason;
 } finally {
-  await browser?.close();
   await new Promise((resolve) => server.close(resolve));
 }
