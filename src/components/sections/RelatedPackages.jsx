@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { client, urlFor } from "../../lib/sanity";
 import { getPackageCountries } from "../../data/countryMap";
 import { postPath, hasEnglishPost, destinationPath, hasEnglishDestination, packageMatchesGuide, activePackage } from "../../lib/routes";
+import { articleGuides, articleScore, postFields } from "../../lib/travelLinks";
 import { fetchLiveDestinations, pickLang } from "../../lib/destinations";
 
 const asArray = (v) => (Array.isArray(v) ? v : v ? [v] : []);
@@ -38,20 +39,19 @@ export default function RelatedPackages({ pkg, isEn }) {
   useEffect(() => {
     let active = true;
     const slug = pkg.slug?.current;
-    client
-      .fetch(
+    Promise.all([fetchLiveDestinations(), client.fetch(
         `{
-          "packages": *[_type == "package" && defined(slug.current) && slug.current != $slug && ${activePackage()}]{
+          "packages": *[_type == "package" && defined(slug.current) && slug.current != $slug && ${activePackage()} ${isEn ? "&& defined(title_en) && defined(longDescription_en)" : ""}]{
             _id, destinations, type, "id": slug.current, title, title_en, continent, country, country_en,
             countries, countries_en, priceInfo, priceInfo_en, image
           },
           "posts": *[_type == "post" && defined(slug.current)] | order(date desc){
-            _id, slug, slug_en, title, title_en, content_en
+            ${postFields}
           }
         }`,
         { slug },
-      )
-      .then(({ packages, posts: allPosts }) => {
+      )])
+      .then(([list, { packages, posts: allPosts }]) => {
         if (!active) return;
         const myCountries = getPackageCountries(pkg, false).map(norm);
         const myContinents = asArray(pkg.continent);
@@ -74,12 +74,17 @@ export default function RelatedPackages({ pkg, isEn }) {
           .map(({ p }) => p);
         setRelated(ranked);
         const lang = isEn ? "en" : "es";
+        const countries = [...getPackageCountries(pkg, false), ...getPackageCountries(pkg, true)];
+        const matches = list.filter(d => (!isEn || hasEnglishDestination(d)) && packageMatchesGuide(pkg,d,countries));
+        const relevance = p => Math.max(0, ...articleGuides(p, list)
+          .filter(d => matches.includes(d)).map(d => articleScore(p,d)));
         setPosts(
           allPosts
-            .filter((post) => (isEn ? hasEnglishPost(post) : true))
-            .filter((post) =>
-              myCountries.some((c) => c.length > 3 && norm(post.title).includes(c)),
-            )
+            .filter(p => !isEn || hasEnglishPost(p))
+            .map(p => ({ p, score: relevance(p) }))
+            .filter(x => x.score)
+            .sort((a,b) => b.score - a.score)
+            .map(x => x.p)
             .slice(0, 3)
             .map((post) => ({
               id: post._id,

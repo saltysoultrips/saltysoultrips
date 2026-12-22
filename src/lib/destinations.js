@@ -1,13 +1,11 @@
 import { useEffect, useState } from "react";
 import { client } from "./sanity";
-import { getPackageCountries } from "../data/countryMap";
+import { matchesTrip, articleScore, articleGuides, postFields } from "./travelLinks";
 import {
   postPath,
   hasEnglishPost,
   isLiveDestination,
   destinationTerms,
-  mentionsAny,
-  packageMatchesGuide,
   activePackage,
 } from "./routes";
 
@@ -34,7 +32,7 @@ export const pickLang = (obj, field, en) =>
   (en && obj?.[`${field}_en`]) || obj?.[field];
 
 export { destinationTerms };
-const mentions = mentionsAny;
+
 
 let liveDestinationsPromise;
 /** Published destinations (cached for the session). */
@@ -47,12 +45,6 @@ export function fetchLiveDestinations() {
       return [];
     });
   return liveDestinationsPromise;
-}
-
-/** Destinations whose terms appear in the given text (package title, post title…). */
-export async function findDestinationsFor(text) {
-  const list = await fetchLiveDestinations();
-  return list.filter((d) => mentions(text, destinationTerms(d)));
 }
 
 /** React hook: live destinations, or null while loading. */
@@ -71,26 +63,20 @@ export function useLiveDestinations() {
 /** Packages and blog posts that mention the destination (for internal links). */
 export async function fetchDestinationLinks(d, lang) {
   const en = lang === "en";
-  const terms = destinationTerms(d);
-  const { packages, posts } = await client.fetch(`{
-    "packages": *[_type == "package" && defined(slug.current) && ${activePackage()}]{
+  const [guides, { packages, posts }] = await Promise.all([fetchLiveDestinations(), client.fetch(`{
+    "packages": *[_type == "package" && defined(slug.current) && ${activePackage()} ${en ? "&& defined(title_en) && defined(longDescription_en)" : ""}]{
       _id, destinations, "id": slug.current, title, title_en, country, country_en, countries,
       countries_en, priceInfo, priceInfo_en, shortDescription, shortDescription_en, image
     },
     "posts": *[_type == "post" && defined(slug.current)] | order(date desc){
-      _id, slug, slug_en, title, title_en, content_en, excerpt, excerpt_en, coverImage
+      ${postFields}, excerpt, excerpt_en, coverImage
     }
-  }`);
+  }`)]);
   return {
-    packages: packages.filter((p) =>
-      packageMatchesGuide(p, d, [
-        ...getPackageCountries(p, false),
-        ...getPackageCountries(p, true),
-      ]),
-    ),
+    packages: packages.filter(p => matchesTrip(p, d)),
     posts: posts
-      .filter((p) => (en ? hasEnglishPost(p) : true))
-      .filter((p) => mentions(`${p.title} ${p.title_en || ""}`, terms))
+      .filter(p => (!en || hasEnglishPost(p)) && articleGuides(p, guides).some(g => g._id === d._id))
+      .sort((a,b) => articleScore(b,d) - articleScore(a,d))
       .map((p) => ({
         id: p._id,
         title: pickLang(p, "title", en),

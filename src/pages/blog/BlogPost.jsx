@@ -9,9 +9,9 @@ import {
   englishPostSlug,
   destinationPath,
   hasEnglishDestination, activePackage } from "../../lib/routes";
-import { findDestinationsFor } from "../../lib/destinations";
+import { fetchLiveDestinations } from "../../lib/destinations";
 import { clampText } from "../../lib/packageSeo";
-import { getPackageCountries } from "../../data/countryMap";
+import { matchesTrip, articleGuides, postFields, relatedArticles } from "../../lib/travelLinks";
 import {
   Breadcrumbs,
   breadcrumbSchema,
@@ -26,11 +26,6 @@ const stripEmoji = (text) =>
     .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "")
     .replace(/\s+/g, " ")
     .trim();
-const norm = (s) =>
-  String(s || "")
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase();
 const plainText = (blocks) =>
   (blocks || [])
     .filter((b) => b._type === "block" && (!b.style || b.style === "normal"))
@@ -142,57 +137,33 @@ export default function BlogPost() {
   const [relatedTrips, setRelatedTrips] = React.useState(null);
   const [guides, setGuides] = React.useState(null);
 
+  const [reading, setReading] = React.useState([]);
   React.useEffect(() => {
     if (!post) return;
     let active = true;
-    findDestinationsFor(`${post.title} ${post.title_en || ""}`).then((list) => {
-      if (active)
-        setGuides(
-          list
-            .filter((d) => (lang === "en" ? hasEnglishDestination(d) : true))
-            .slice(0, 2),
-        );
+    const en = lang === "en";
+    setRelatedTrips(null);
+    setGuides(null);
+    setReading([]);
+    Promise.all([fetchLiveDestinations(), client.fetch(`{
+      "trips": *[_type == "package" && defined(slug.current) && ${activePackage()}
+        ${en ? "&& defined(title_en) && defined(longDescription_en)" : ""}] | order(_createdAt desc) {
+        "id": slug.current, destinations, title, title_en, country, country_en, countries, countries_en,
+        priceInfo, priceInfo_en
+      },
+      "articles": *[_type == "post" && defined(slug.current)] | order(date desc){${postFields}}
+    }`)]).then(([list, { trips, articles }]) => {
+      if (!active) return;
+      const matches = articleGuides(post, list.filter(d => !en || hasEnglishDestination(d)));
+      const selected = matches.slice(0, 12);
+      setGuides(selected);
+      setRelatedTrips(trips.filter(p => selected.some(d => matchesTrip(p,d))).slice(0, 3));
+      setReading(relatedArticles(post, articles.filter(p => !en || hasEnglishPost(p)), selected));
+    }).catch(() => {
+      if (active) { setGuides([]); setRelatedTrips([]); }
     });
-    return () => {
-      active = false;
-    };
+    return () => { active = false; };
   }, [post, lang]);
-
-  // Packages whose country appears in the post title (contextual internal links)
-  React.useEffect(() => {
-    if (!post) return;
-    let active = true;
-    client
-      .fetch(
-        `*[_type == "package" && defined(slug.current) && ${activePackage()}]{"id": slug.current, title, title_en, country, country_en, countries, countries_en}`,
-      )
-      .then((packages) => {
-        if (!active) return;
-        const words = (s) => ` ${norm(s).replace(/[^a-z0-9]+/g, " ").trim()} `;
-        const title = words(`${post.title} ${post.title_en || ""}`);
-        // Match by country or by the place names in the package title
-        // ("Nueva York en Navidad" → "nueva york"), longest names first.
-        const places = (p) => [
-          ...getPackageCountries(p, false),
-          ...String(p.title || "").split(/\s(?:en|de|y)\s|[&+,:]|\d/i),
-        ]
-          .map((x) => words(x))
-          .filter((x) => x.trim().length >= 4);
-        const hits = (p) => places(p).filter((c) => title.includes(c)).length;
-        setRelatedTrips(
-          packages
-            .map((p) => ({ p, n: hits(p) }))
-            .filter(({ n }) => n > 0)
-            .sort((a, b) => b.n - a.n)
-            .slice(0, 3)
-            .map(({ p }) => p),
-        );
-      })
-      .catch(() => active && setRelatedTrips([]));
-    return () => {
-      active = false;
-    };
-  }, [post]);
 
   React.useEffect(() => {
     let active = true;
@@ -411,10 +382,25 @@ export default function BlogPost() {
                           to={`/${lang === "en" ? "packages" : "paquetes"}/${p.id}`}
                           className="underline underline-offset-4 hover:text-sand-700"
                         >
-                          {lang === "en" && p.title_en ? p.title_en : p.title}
+                          {lang === "en" ? p.title_en : p.title}
                         </Link>
+                        <span className="ml-2 text-sm text-brand-dark/70">
+                          {(lang === "en" ? p.priceInfo_en : p.priceInfo)?.split(". ")[0]}
+                        </span>
                       </li>
                     ))}
+                  </ul>
+                </div>
+              )}
+              {reading.length > 0 && (
+                <div className="mb-6">
+                  <h3 className="text-lg font-serif mb-2">{lang === "en" ? "More travel tips" : "Más consejos de viaje"}</h3>
+                  <ul className="list-disc pl-6 space-y-1">
+                    {reading.map(p => <li key={p._id}>
+                      <Link className="underline underline-offset-4 hover:text-sand-700" to={postPath(p, lang)}>
+                        {stripEmoji(lang === "en" ? p.seoTitle_en || p.title_en : p.seoTitle || p.title)}
+                      </Link>
+                    </li>)}
                   </ul>
                 </div>
               )}

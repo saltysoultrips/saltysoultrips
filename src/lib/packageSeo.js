@@ -57,14 +57,16 @@ export function packageSeo(pkg, language = "es") {
     typeof pkg.priceAmount === "number" && pkg.priceAmount > 0
       ? pkg.priceAmount
       : parseEuroPrice(pkg.priceInfo);
-  const pricePart = displayPrice
-    ? ` ${displayPrice.charAt(0).toUpperCase()}${displayPrice.slice(1).replace(/\.\s*$/, "")}.`
+  const visiblePrice = displayPrice.trim().split(". ")[0].replace(/(\d)€/g, "$1 €");
+  const shortPrice = visiblePrice.length <= 55 ? visiblePrice : "";
+  const pricePart = shortPrice
+    ? ` ${visiblePrice.charAt(0).toUpperCase()}${visiblePrice.slice(1).replace(/\.\s*$/, "")}.`
     : "";
   // Descriptions are built from the visible price only: the CMS seoDescription
   // fields contain stale prices/durations and are not used until reviewed.
   // Do not infer duration or inclusions from free-text itineraries.
   const reviewed = pkg.seoReviewed && (en ? pkg.seoDescription_en : pkg.seoDescription)?.trim();
-  const description = reviewed ? clampText(reviewed + pricePart, 158) : clampText(
+  const description = reviewed ? clampText(reviewed, 158 - pricePart.length) + pricePart : clampText(
     en
       ? `Trip to ${title}.${pricePart} Tailor-made proposal with dates, availability and what's included. Free quote.`
       : `Viaje a ${title}.${pricePart} Propuesta a medida con fechas, disponibilidad y qué incluye. Presupuesto gratis.`,
@@ -76,8 +78,15 @@ export function packageSeo(pkg, language = "es") {
       ? pkg.seoTitle_en
       : ""
     : pkg.seoTitle;
+  // Only advertise an explicit starting price, never a group total or a deposit.
+  const offer = visiblePrice.match(en
+    ? /^From €[\d,.]+(?= per person| \/ pers\.?$|$)/
+    : /^Desde [\d.,]+\s*€(?= por persona| \/ pers\.?$|$)/);
+  const core = cmsTitle?.replace(/\s*\|\s*SaltySoulTrips\s*$/i, "").trim();
+  const withPrice = core && offer && !/(€|\bdesde\b|\bfrom\b)/i.test(core) && pkg.seoReviewed
+    ? `${core} ${offer[0].toLowerCase()}` : "";
   return {
-    title: buildTitle(cmsTitle, title, en),
+    title: withPrice && withPrice.length <= 64 ? withPrice : buildTitle(cmsTitle, title, en),
     description,
     price,
   };
