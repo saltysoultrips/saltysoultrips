@@ -48,9 +48,10 @@ try {
         }
       : { headless: true },
   );
-  for (const route of process.env.PRERENDER_ROUTES
+  const queue = process.env.PRERENDER_ROUTES
     ? process.env.PRERENDER_ROUTES.split(",")
-    : [...routes, "/404"]) {
+    : [...routes, "/404"];
+  async function render(route) {
     const page = await browser.newPage();
     try {
       const cmsErrors = [];
@@ -119,6 +120,11 @@ try {
       await page.close();
     }
   }
+  // Bound Chromium memory while rebuilding the catalogue after midnight.
+  async function worker() {
+    while (queue.length) await render(queue.shift());
+  }
+  await Promise.all(Array.from({ length: 3 }, worker));
 } finally {
   await browser?.close();
   await new Promise((resolve) => server.close(resolve));

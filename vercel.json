@@ -449,10 +449,45 @@
       }
     },
     {
+      "src": "^/paquetes/ny-orlando/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/paquetes/new-york-and-disney"
+      }
+    },
+    {
+      "src": "^/paquetes/laponia/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/paquetes/laponia-en-familia"
+      }
+    },
+    {
       "src": "^/packages/aragon-en-tren-7-dias-2027/?$",
       "status": 301,
       "headers": {
         "Location": "/packages/aragon-de-norte-a-sur-en-tren"
+      }
+    },
+    {
+      "src": "^/packages/ny-orlando/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/packages/new-york-and-disney"
+      }
+    },
+    {
+      "src": "^/packages/laponia/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/packages/laponia-en-familia"
+      }
+    },
+    {
+      "src": "^/blog/mejor-epoca-viajar-japon/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinos/viajes-a-japon"
       }
     },
     {

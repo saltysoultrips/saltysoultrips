@@ -71,15 +71,22 @@ export async function buildManifest() {
       lastmod: p._updatedAt,
     });
   }
-  // Keep the original links working after the Aragón package was renamed.
+  // Keep legacy package slugs pointing directly to a live page, even after expiry.
+  const aliases = [
+    ["aragon-en-tren-7-dias-2027", "aragon-de-norte-a-sur-en-tren"],
+    ["ny-orlando", "new-york-and-disney"],
+    ["laponia", "laponia-en-familia"],
+  ];
+  const isLive = (path) => entries.some(e => e.es === path || e.en === path);
   for (const prefix of ["/paquetes/", "/packages/"]) {
-    const source = prefix + "aragon-en-tren-7-dias-2027";
-    const current = prefix + "aragon-de-norte-a-sur-en-tren";
-    const isLive = (path) => entries.some(e => e.es === path || e.en === path);
-    const target = isLive(current) ? current :
-      packageRedirects.find(r => r.source === current)?.target;
-    if (target && !isLive(source) && !packageRedirects.some(r => r.source === source))
-      packageRedirects.push({ source, target });
+    for (const [oldSlug, newSlug] of aliases) {
+      const source = prefix + oldSlug;
+      const current = prefix + newSlug;
+      const target = isLive(current) ? current :
+        packageRedirects.find(r => r.source === current)?.target;
+      if (target && !isLive(source) && !packageRedirects.some(r => r.source === source))
+        packageRedirects.push({ source, target });
+    }
   }
   for (const p of result.posts)
     entries.push({
