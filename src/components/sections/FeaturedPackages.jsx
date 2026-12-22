@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { ACTIVE_PACKAGE } from "../../lib/routes";
+import { activePackage, destinationPath, hasEnglishDestination, postPath, hasEnglishPost, todayISO } from "../../lib/routes";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
@@ -12,13 +12,23 @@ export default function FeaturedPackages() {
   const { t, i18n } = useTranslation();
   const isEn = i18n.language === "en";
 
+  const [calendar, setCalendar] = useState(null);
+  const [guides, setGuides] = useState([]);
   const [featuredPackages, setFeaturedPackages] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchFeatured = async () => {
       try {
-        const query = `*[_type == "package" && ${ACTIVE_PACKAGE}] | order(_createdAt asc) {
+        const query = `{
+          "calendar": *[_type == "post" && string::startsWith(slug.current, "12-meses-12-destinos-")] | order(_createdAt desc)[0]{
+            slug, slug_en, title, title_en, "content_en": content_en[0...1]
+          },
+          "guides": *[_type == "destination" && showOnWeb && defined(slug.current) && defined(intro)] | order(_createdAt desc){
+            showOnWeb, slug, slug_en, name, name_en, intro, intro_en, about_en
+          },
+          "trips": *[_type == "package" && defined(slug.current) && ${activePackage()}] | order(_createdAt desc, slug.current asc) {
+          "translated": defined(title_en) && defined(longDescription_en),
           _id,
           "id": slug.current,
           title,
@@ -35,30 +45,13 @@ export default function FeaturedPackages() {
           priceInfo_en,
           image,
           flyerImage
-        }`;
-        const allPackages = await client.fetch(query);
+        }}`;
+        const { trips: allPackages, guides, calendar } = await client.fetch(query);
+        if (calendar && Number(calendar.slug.current.slice(-4)) >= Number(todayISO().slice(0, 4)))
+          setCalendar(calendar);
+        setGuides(guides);
         if (allPackages && allPackages.length > 0) {
-          // Prioritize flagship dream destinations if present
-          const prioritySlugs = [
-            "japon-bali",
-            "nueva-york-maldivas",
-            "tanzania",
-            "laponia-en-familia",
-            "vietnam-bali-14-dias",
-            "ruta-66-de-chicago-a-los-angeles",
-          ];
-
-          const prioritized = [...allPackages].sort((a, b) => {
-            const indexA = prioritySlugs.indexOf(a.id);
-            const indexB = prioritySlugs.indexOf(b.id);
-            if (indexA !== -1 && indexB !== -1) return indexA - indexB;
-            if (indexA !== -1) return -1;
-            if (indexB !== -1) return 1;
-            return 0;
-          });
-
-          // Show top 3 packages on home
-          setFeaturedPackages(prioritized.slice(0, 3));
+          setFeaturedPackages(allPackages);
         }
       } catch (error) {
         console.error("Error fetching featured packages:", error);
@@ -69,6 +62,24 @@ export default function FeaturedPackages() {
 
     fetchFeatured();
   }, []);
+
+  const trips = featuredPackages.filter(p => !isEn || p.translated);
+  const pick = (items, slugs, count) => {
+    const chosen = slugs.map(slug => items.find(i => i.slug?.current === slug || i.id === slug)).filter(Boolean);
+    return [...new Set([...chosen, ...items])].slice(0, count);
+  };
+  const cards = pick(trips, ["costa-del-sol-pueblos-blancos-ronda-y-nerja", "japon-bali"], 3);
+  const more = pick(trips.filter(p => !cards.includes(p)), [
+    "malta-y-gozo-la-valeta-gran-puerto-y-gruta-azul",
+    "portugal-de-oporto-a-lisboa-por-fatima-y-tomar",
+    "ribeira-sacra-crucero-canones-del-sil-ourense",
+    "cataluna-costa-brava-tossa-de-mar-y-barcelona",
+    "nueva-york-en-primavera-9-dias",
+  ], 6);
+  const destinations = pick(guides.filter(d => isEn ? hasEnglishDestination(d) : d.name && d.intro), [
+    "uzbekistan", "extremadura", "senegal", "barcelona", "mexico", "vietnam",
+    "china", "mauricio", "polinesia-francesa",
+  ].map(place => "viajes-a-" + place), 10);
 
   const getPackageText = (pkg, field) => {
     if (field === "title")
@@ -147,7 +158,7 @@ export default function FeaturedPackages() {
         {/* Packages Cards Grid */}
         {!loading && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
-            {featuredPackages.map((pkg, idx) => {
+            {cards.map((pkg, idx) => {
               const countriesList = getPackageCountries(pkg, isEn);
               const typeLabel = getTypeLabel(pkg.type);
 
@@ -239,6 +250,38 @@ export default function FeaturedPackages() {
                 </motion.div>
               );
             })}
+          </div>
+        )}
+        {more.length > 0 && (
+          <div className="mt-12 grid gap-10 border-t border-sand-200 pt-8 lg:grid-cols-2">
+            <div>
+              <h3 className="font-serif text-2xl mb-4">{isEn ? "More trips to explore" : "Más viajes para descubrir"}</h3>
+              <ul className="divide-y divide-sand-200">
+                {more.map(p => <li key={p.id}>
+                  <Link className="flex items-center justify-between gap-3 py-3 hover:underline" to={`/${isEn ? "packages" : "paquetes"}/${p.id}`}>
+                    {getPackageText(p, "title")} <ArrowRight size={16} className="shrink-0" />
+                  </Link>
+                </li>)}
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-serif text-2xl mb-5">{isEn ? "Destination guides" : "Guías de destinos"}</h3>
+              <div className="flex flex-wrap gap-3">
+                {destinations.map(d => <Link key={d.slug.current} className="rounded-full bg-white border border-sand-200 px-4 py-2 hover:border-brand-dark" to={destinationPath(d, isEn ? "en" : "es")}>
+                  {isEn ? d.name_en : d.name}
+                </Link>)}
+              </div>
+              <Link className="inline-block mt-6 underline underline-offset-4" to={isEn ? "/destinations" : "/destinos"}>
+                {isEn ? "Browse all guides" : "Ver todas las guías"}
+              </Link>
+              {calendar && (!isEn || hasEnglishPost(calendar)) && (
+                <Link className="mt-6 flex items-center justify-between gap-3 border-t border-sand-200 pt-5 font-serif text-lg hover:underline"
+                  to={postPath(calendar, isEn ? "en" : "es")}>
+                  {isEn ? calendar.title_en : calendar.title}
+                  <ArrowRight size={18} className="shrink-0" />
+                </Link>
+              )}
+            </div>
           </div>
         )}
       </div>

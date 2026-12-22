@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
-import { ACTIVE_PACKAGE } from "../../lib/routes";
+import { activePackage } from "../../lib/routes";
 import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -54,7 +54,7 @@ export default function Packages() {
   useEffect(() => {
     const fetchPackages = async () => {
       try {
-        const query = `*[_type == "package" && ${ACTIVE_PACKAGE}] | order(_createdAt asc) {
+        const query = `*[_type == "package" && ${activePackage()}] | order(_createdAt asc) {
           _id,
           "id": slug.current,
           title,

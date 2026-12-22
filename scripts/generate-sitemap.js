@@ -1,6 +1,21 @@
 import fs from "node:fs";
 import { buildManifest } from "./route-manifest.js";
 const manifest = await buildManifest();
+function shouldRefresh() {
+  if (!process.argv.includes("--expiry-only")) return true;
+  // Vercel reads routes before building. Ship redirects and sitemap together.
+  const previous = fs.readFileSync("public/sitemap.xml", "utf8");
+  if (!manifest.retired.some(({ slug }) =>
+    previous.includes(`<loc>${manifest.base}/paquetes/${slug}</loc>`))) {
+    console.log("No newly expired trips");
+    return false;
+  }
+  for (const prefix of ["/paquetes/", "/destinos/", "/blog/"])
+    if (!manifest.entries.some(e => e.es.startsWith(prefix)))
+      throw new Error("Incomplete CMS inventory");
+  return true;
+}
+const refresh = shouldRefresh();
 const escape = (value) =>
   value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const entries = manifest.entries.flatMap((e) =>
@@ -21,8 +36,8 @@ const entries = manifest.entries.flatMap((e) =>
   }),
 );
 fs.mkdirSync(".cache", { recursive: true });
-fs.writeFileSync(".cache/seo-routes.json", JSON.stringify(manifest, null, 2));
-fs.writeFileSync(
+if (refresh) fs.writeFileSync(".cache/seo-routes.json", JSON.stringify(manifest, null, 2));
+if (refresh) fs.writeFileSync(
   "public/sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join("\n")}\n</urlset>\n`,
 );
@@ -59,4 +74,4 @@ if (manifest.retired?.length) {
   console.log(`Retired packages (last departure passed): ${manifest.retired.length}`);
   for (const r of manifest.retired) console.log(`  /paquetes/${r.slug} (${r.validUntil}) -> ${r.target}`);
 }
-fs.writeFileSync("vercel.json", JSON.stringify(config, null, 2) + "\n");
+if (refresh) fs.writeFileSync("vercel.json", JSON.stringify(config, null, 2) + "\n");

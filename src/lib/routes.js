@@ -87,10 +87,13 @@ export const destinationPath = (d, language) =>
 // ---- Package expiry -------------------------------------------------------
 // Packages with a fixed departure have `validUntil` (last departure date).
 // They stay live through that day and are retired from the next day on.
-// GROQ fragment to keep only active packages in queries:
-export const ACTIVE_PACKAGE =
-  '(!defined(validUntil) || dateTime(validUntil + "T23:59:59Z") >= dateTime(now()))';
-export const todayISO = () => new Date().toISOString().slice(0, 10);
+const madridDate = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit",
+});
+export const todayISO = (date = new Date()) => madridDate.format(date);
+// Include the local calendar day in the Sanity CDN cache key.
+export const activePackage = () =>
+  `(!defined(validUntil) || validUntil >= "${todayISO()}")`;
 export const isExpiredPackage = (pkg, today = todayISO()) =>
   Boolean(pkg?.validUntil && pkg.validUntil < today);
 

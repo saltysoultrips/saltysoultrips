@@ -288,6 +288,20 @@
       }
     },
     {
+      "src": "^/paquetes/disneyland-paris/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinos/viajes-a-francia"
+      }
+    },
+    {
+      "src": "^/packages/disneyland-paris/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinations/travel-to-france"
+      }
+    },
+    {
       "src": "^/paquetes/dubai-mauricio/?$",
       "status": 301,
       "headers": {
@@ -439,6 +453,20 @@
       "status": 301,
       "headers": {
         "Location": "/packages/aragon-de-norte-a-sur-en-tren"
+      }
+    },
+    {
+      "src": "^/destinations/viajes-a-maldivas/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinations/travel-to-the-maldives"
+      }
+    },
+    {
+      "src": "^/viajes-a-londres/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinos/viajes-a-londres"
       }
     },
     {

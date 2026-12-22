@@ -8,7 +8,7 @@ import {
   destinationTerms,
   mentionsAny,
   packageMatchesGuide,
-  ACTIVE_PACKAGE,
+  activePackage,
 } from "./routes";
 
 export const DESTINATION_FIELDS = `_id, _updatedAt, showOnWeb, slug, slug_en, name, name_en,
@@ -73,7 +73,7 @@ export async function fetchDestinationLinks(d, lang) {
   const en = lang === "en";
   const terms = destinationTerms(d);
   const { packages, posts } = await client.fetch(`{
-    "packages": *[_type == "package" && defined(slug.current) && ${ACTIVE_PACKAGE}]{
+    "packages": *[_type == "package" && defined(slug.current) && ${activePackage()}]{
       _id, destinations, "id": slug.current, title, title_en, country, country_en, countries,
       countries_en, priceInfo, priceInfo_en, shortDescription, shortDescription_en, image
     },
