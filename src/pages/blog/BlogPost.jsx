@@ -46,6 +46,37 @@ const formatDate = (iso, lang) => {
 import Calendar from "lucide-react/dist/esm/icons/calendar";
 import ArrowLeft from "lucide-react/dist/esm/icons/arrow-left";
 
+function DisneyTickets({ href, children }) {
+  const { pathname } = useLocation();
+  if (!pathname.endsWith("/blog/disney-orlando-2027")) {
+    return <a href={href} rel="noopener noreferrer">{children}</a>;
+  }
+  const en = pathname.startsWith("/en/");
+  const message = en
+    ? "Hi, I only need Walt Disney World Orlando tickets. My dates and group size are "
+    : "Hola, solo necesito entradas para Disney Orlando. Mis fechas y número de viajeros son ";
+  return (
+    <span className="my-6 block rounded-2xl bg-[#edf6f1] p-5 text-[#123e36]">
+      <strong className="block text-xl">{en ? "Just need tickets?" : "¿Solo necesitas las entradas?"}</strong>
+      <span className="my-2 block">
+        {en ? "Open Linktree and select " : "Abre Linktree y elige "}
+        «Entradas oficiales a Walt Disney World Resort Orlando - Civitatis».
+      </span>
+      <span className="flex flex-wrap gap-3">
+        <a href={href} target="_blank" rel="sponsored noopener noreferrer"
+          className="rounded-xl bg-[#123e36] px-5 py-3 text-center font-semibold !text-white no-underline hover:bg-[#205849]">
+          {children}
+        </a>
+        <a href={"https://wa.me/34611794842?text=" + encodeURIComponent(message)}
+          className="rounded-xl border border-current px-4 py-3 text-center font-semibold !text-[#123e36]">
+          {en ? "Request tickets only via WhatsApp" : "Solicitar solo entradas por WhatsApp"}
+        </a>
+      </span>
+      <small className="mt-3 block">{en ? "We may earn a commission on purchases through this link." : "Podemos recibir una comisión si compras desde este enlace."}</small>
+    </span>
+  );
+}
+
 const components = {
   types: {
     image: ({ value }) => {
@@ -111,6 +142,9 @@ const components = {
   },
   marks: {
     link: ({ children, value }) => {
+      if (value.href === "https://linktr.ee/saltysoultrips") {
+        return <DisneyTickets href={value.href}>{children}</DisneyTickets>;
+      }
       const rel = !value.href.startsWith("/")
         ? "noreferrer noopener"
         : undefined;
@@ -223,7 +257,7 @@ export default function BlogPost() {
   const brandedTitle = `${cleanTitle} | SaltySoulTrips`;
   const cmsTitle = stripEmoji(pick("seoTitle"));
   const seoTitle =
-    cmsTitle && cmsTitle.length <= 65
+    cmsTitle && cmsTitle.length <= 70
       ? cmsTitle
       : brandedTitle.length <= 65
         ? brandedTitle

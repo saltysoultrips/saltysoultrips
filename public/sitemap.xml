@@ -361,6 +361,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.saltysoultrips.com/destinos/viajes-a-mexico"/>
   </url>
   <url>
+    <loc>https://www.saltysoultrips.com/destinos/viajes-a-orlando</loc>
+    <lastmod>2026-12-23T18:51:42Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.saltysoultrips.com/destinos/viajes-a-orlando"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.saltysoultrips.com/destinations/travel-to-orlando"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.saltysoultrips.com/destinos/viajes-a-orlando"/>
+  </url>
+  <url>
+    <loc>https://www.saltysoultrips.com/destinations/travel-to-orlando</loc>
+    <lastmod>2026-12-23T18:51:42Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.saltysoultrips.com/destinos/viajes-a-orlando"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.saltysoultrips.com/destinations/travel-to-orlando"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.saltysoultrips.com/destinos/viajes-a-orlando"/>
+  </url>
+  <url>
     <loc>https://www.saltysoultrips.com/destinos/viajes-al-pais-vasco</loc>
     <lastmod>2026-11-17T12:27:22Z</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.saltysoultrips.com/destinos/viajes-al-pais-vasco"/>
@@ -1061,6 +1075,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.saltysoultrips.com/paquetes/atenas-grecia-5-dias"/>
   </url>
   <url>
+    <loc>https://www.saltysoultrips.com/paquetes/disney-orlando-cuatro-parques-abril-2027</loc>
+    <lastmod>2026-12-23T18:51:42Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.saltysoultrips.com/paquetes/disney-orlando-cuatro-parques-abril-2027"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.saltysoultrips.com/packages/disney-orlando-cuatro-parques-abril-2027"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.saltysoultrips.com/paquetes/disney-orlando-cuatro-parques-abril-2027"/>
+  </url>
+  <url>
+    <loc>https://www.saltysoultrips.com/packages/disney-orlando-cuatro-parques-abril-2027</loc>
+    <lastmod>2026-12-23T18:51:42Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.saltysoultrips.com/paquetes/disney-orlando-cuatro-parques-abril-2027"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.saltysoultrips.com/packages/disney-orlando-cuatro-parques-abril-2027"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.saltysoultrips.com/paquetes/disney-orlando-cuatro-parques-abril-2027"/>
+  </url>
+  <url>
     <loc>https://www.saltysoultrips.com/paquetes/japon-bali</loc>
     <lastmod>2026-12-22T14:56:27Z</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.saltysoultrips.com/paquetes/japon-bali"/>
@@ -1104,14 +1132,14 @@
   </url>
   <url>
     <loc>https://www.saltysoultrips.com/paquetes/new-york-and-disney</loc>
-    <lastmod>2026-12-22T14:56:27Z</lastmod>
+    <lastmod>2026-12-23T18:51:42Z</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.saltysoultrips.com/paquetes/new-york-and-disney"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.saltysoultrips.com/packages/new-york-and-disney"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.saltysoultrips.com/paquetes/new-york-and-disney"/>
   </url>
   <url>
     <loc>https://www.saltysoultrips.com/packages/new-york-and-disney</loc>
-    <lastmod>2026-12-22T14:56:27Z</lastmod>
+    <lastmod>2026-12-23T18:51:42Z</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.saltysoultrips.com/paquetes/new-york-and-disney"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.saltysoultrips.com/packages/new-york-and-disney"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.saltysoultrips.com/paquetes/new-york-and-disney"/>
@@ -1493,5 +1521,19 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.saltysoultrips.com/blog/curso-de-buceo-en-koh-tao"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.saltysoultrips.com/en/blog/diving-course-in-koh-tao"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.saltysoultrips.com/blog/curso-de-buceo-en-koh-tao"/>
+  </url>
+  <url>
+    <loc>https://www.saltysoultrips.com/blog/disney-orlando-2027</loc>
+    <lastmod>2026-12-23T18:51:42Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.saltysoultrips.com/blog/disney-orlando-2027"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.saltysoultrips.com/en/blog/disney-orlando-2027"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.saltysoultrips.com/blog/disney-orlando-2027"/>
+  </url>
+  <url>
+    <loc>https://www.saltysoultrips.com/en/blog/disney-orlando-2027</loc>
+    <lastmod>2026-12-23T18:51:42Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.saltysoultrips.com/blog/disney-orlando-2027"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.saltysoultrips.com/en/blog/disney-orlando-2027"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.saltysoultrips.com/blog/disney-orlando-2027"/>
   </url>
 </urlset>
