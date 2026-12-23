@@ -260,6 +260,20 @@
       }
     },
     {
+      "src": "^/paquetes/colombia-esencial-12-dias/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinos/viajes-a-colombia"
+      }
+    },
+    {
+      "src": "^/packages/colombia-esencial-12-dias/?$",
+      "status": 301,
+      "headers": {
+        "Location": "/destinations/travel-to-colombia"
+      }
+    },
+    {
       "src": "^/paquetes/riviera-mexicana-los-angeles-en-crucero/?$",
       "status": 301,
       "headers": {
