@@ -1,10 +1,11 @@
+import { Link } from "react-router-dom";
 import React from "react";
 import { motion } from "framer-motion";
 import Compass from "lucide-react/dist/esm/icons/compass";
 import { useTranslation } from "react-i18next";
 
 export default function About() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   return (
     <section id="about" className="py-24 bg-sand-200 overflow-hidden relative">
       {/* Decorative background elements */}
@@ -23,19 +24,19 @@ export default function About() {
           >
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-4 mt-8">
-                <img
+                <img loading="lazy" decoding="async"
                   src="https://images.unsplash.com/photo-1499678329028-101435549a4e?q=80&w=600&auto=format&fit=crop"
                   alt="Destino premium"
                   className="rounded-2xl shadow-xl w-full h-48 object-cover"
                 />
-                <img
+                <img loading="lazy" decoding="async"
                   src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?q=80&w=600&auto=format&fit=crop"
                   alt="Playa tropical"
                   className="rounded-2xl shadow-xl w-full h-64 object-cover"
                 />
               </div>
               <div className="space-y-4">
-                <img
+                <img loading="lazy" decoding="async"
                   src="https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=600&auto=format&fit=crop"
                   alt="Aventura en la montaña"
                   className="rounded-2xl shadow-xl w-full h-64 object-cover"
@@ -68,7 +69,8 @@ export default function About() {
               </h2>
               <div className="space-y-6 text-lg text-brand-dark font-light leading-relaxed text-balance">
                 <p>
-                  {t('about.description')}
+                  {t('about.description')}{" "}
+                  <Link className="underline underline-offset-4" to={i18n.language === "en" ? "/en/about-angela" : "/sobre-angela"}>{i18n.language === "en" ? "Meet Ángela" : "Conoce a Ángela"}</Link>
                 </p>
                 <div className="glass p-8 rounded-3xl border border-white/40">
                   <ul className="space-y-4">

@@ -6,6 +6,8 @@ export const staticPairs = [
   ["/experiencias", "/experiences"],
   ["/descuentos", "/discounts"],
   ["/blog", "/en/blog"],
+  ["/planificador-de-viaje", "/en/trip-planner"],
+  ["/sobre-angela", "/en/about-angela"],
 ];
 // Listing pages that only exist when at least one destination is published.
 export const destinationListPair = ["/destinos", "/destinations"];

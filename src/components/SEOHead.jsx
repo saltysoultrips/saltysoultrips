@@ -91,7 +91,7 @@ export default function SEOHead({
 
       {/* Structured Data (JSON-LD) */}
       {schemaData && (
-        <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
+        <script type="application/ld+json">{JSON.stringify(schemaData).replace(/</g, "\\u003c")}</script>
       )}
     </Helmet>
   );

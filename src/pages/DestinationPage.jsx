@@ -153,7 +153,12 @@ export default function DestinationPage() {
             })),
           }
         : {}),
-      provider: { "@id": ORG_ID },
+      "@id": pageUrl + "#destination",
+    },
+    {
+      "@context": "https://schema.org", "@type": "WebPage", "@id": pageUrl,
+      name: seoTitle, inLanguage: lang, url: pageUrl, dateModified: dest._updatedAt,
+      publisher: { "@id": ORG_ID }, mainEntity: { "@id": pageUrl + "#destination" },
     },
     breadcrumbSchema(crumbs),
     ...(faqs.length
@@ -343,6 +348,13 @@ export default function DestinationPage() {
             </Section>
           )}
 
+          <Section title={en ? `Plan your trip to ${name}` : `Organiza tu viaje ${esPrep("a",name)}`}>
+            <div className="rounded-2xl border border-sand-200 bg-white p-6 space-y-4">
+              <p>{en ? "Start with your dates and departure city. Allow time for transfers before deciding how many stops fit your trip." : "Empieza por tus fechas y ciudad de salida. Cuenta el tiempo de los traslados antes de decidir cuántas paradas caben en el viaje."}</p>
+              {highlights.length >= 2 && <p>{en ? "Which stop would you prioritise if you had one less day?" : "Si tuvieras un día menos, ¿qué visita mantendrías?"} <strong>{highlights.slice(0,2).map(h => pickLang(h,"title",en)).join(en ? " or " : " o ")}</strong>. {en ? "Tell us your preference when you request your itinerary." : "Cuéntanos tu preferencia al pedir la ruta."}</p>}
+              <Link className="inline-block underline underline-offset-4" to={en ? "/en/trip-planner" : "/planificador-de-viaje"}>{en ? "Calculate my trip budget" : "Calcular el presupuesto del viaje"} →</Link>
+            </div>
+          </Section>
           {faqs.length > 0 && (
             <Section title={en ? `Frequently asked questions about ${name}` : `Preguntas frecuentes ${esPrep("sobre", name)}`}>
               <div className="divide-y divide-sand-200 border-y border-sand-200">

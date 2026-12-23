@@ -1,3 +1,4 @@
+import { trackEvent } from "../../lib/analytics";
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { activePackage } from "../../lib/routes";
 import { useTranslation } from "react-i18next";
@@ -214,6 +215,7 @@ export default function Packages() {
                   )}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
+                  onBlur={() => { if (searchQuery.trim()) trackEvent("filter_packages", { filter_type: "search", result_count: filteredPackages.length }); }}
                   className="w-full bg-sand-100 hover:bg-sand-200 focus:bg-white text-brand-dark px-4 py-3.5 pl-11 rounded-xl text-left font-medium transition-all outline-none focus:ring-2 focus:ring-brand-dark/20 border border-transparent focus:border-sand-200 placeholder:text-brand-dark/40"
                 />
                 <Search
@@ -262,6 +264,7 @@ export default function Packages() {
                         key={cont.id}
                         onClick={() => {
                           setSelectedContinent(cont.id);
+                          trackEvent("filter_packages", { filter_type: "continent", filter_value: cont.id });
                           setSelectedCountry("all");
                           setIsOpenContinent(false);
                         }}
@@ -324,6 +327,7 @@ export default function Packages() {
                         key={countryName}
                         onClick={() => {
                           setSelectedCountry(countryName);
+                          trackEvent("filter_packages", { filter_type: "country", filter_value: countryName });
                           setIsOpenCountry(false);
                         }}
                         className={`w-full text-left px-4 py-2.5 hover:bg-sand-100 transition-colors ${selectedCountry === countryName ? "bg-sand-100 font-bold text-brand-dark" : "text-brand-dark/80"}`}
@@ -375,6 +379,7 @@ export default function Packages() {
                         key={type.id}
                         onClick={() => {
                           setSelectedType(type.id);
+                          trackEvent("filter_packages", { filter_type: "type", filter_value: type.id });
                           setIsOpenType(false);
                         }}
                         className={`w-full text-left px-4 py-2.5 hover:bg-sand-100 transition-colors ${selectedType === type.id ? "bg-sand-100 font-bold text-brand-dark" : "text-brand-dark/80"}`}

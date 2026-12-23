@@ -73,6 +73,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.saltysoultrips.com/blog"/>
   </url>
   <url>
+    <loc>https://www.saltysoultrips.com/planificador-de-viaje</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.saltysoultrips.com/planificador-de-viaje"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.saltysoultrips.com/en/trip-planner"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.saltysoultrips.com/planificador-de-viaje"/>
+  </url>
+  <url>
+    <loc>https://www.saltysoultrips.com/en/trip-planner</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.saltysoultrips.com/planificador-de-viaje"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.saltysoultrips.com/en/trip-planner"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.saltysoultrips.com/planificador-de-viaje"/>
+  </url>
+  <url>
+    <loc>https://www.saltysoultrips.com/sobre-angela</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.saltysoultrips.com/sobre-angela"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.saltysoultrips.com/en/about-angela"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.saltysoultrips.com/sobre-angela"/>
+  </url>
+  <url>
+    <loc>https://www.saltysoultrips.com/en/about-angela</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.saltysoultrips.com/sobre-angela"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.saltysoultrips.com/en/about-angela"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.saltysoultrips.com/sobre-angela"/>
+  </url>
+  <url>
     <loc>https://www.saltysoultrips.com/destinos</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.saltysoultrips.com/destinos"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.saltysoultrips.com/destinations"/>

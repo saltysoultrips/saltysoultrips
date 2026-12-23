@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import {
   analyticsAllowed,
   applyAnalyticsConsent,
-  trackEvent,
+  trackEvent, quoteRequested, selectTrip,
   trackPageView,
 } from "../lib/analytics";
 export default function Analytics() {
@@ -12,16 +12,22 @@ export default function Analytics() {
   useEffect(() => {
     applyAnalyticsConsent(analyticsAllowed());
     const handleClick = (event) => {
-      const href = event.target.closest?.("a")?.getAttribute("href") || "";
-      if (href.startsWith("tel:"))
-        trackEvent("contact_click", { method: "phone" });
-      if (href.startsWith("mailto:"))
-        trackEvent("contact_click", { method: "email" });
-      if (href.startsWith("https://wa.me/"))
-        trackEvent("contact_click", { method: "whatsapp" });
+      const a = event.target.closest?.("a[href]");
+      if (!a) return;
+      const method = a.protocol === "tel:" ? "phone" : a.protocol === "mailto:" ? "email" :
+        ["wa.me", "api.whatsapp.com"].includes(a.hostname) ? "whatsapp" : null;
+      if (method) {
+        trackEvent("contact_click", { method });
+        trackEvent(`click_${method}`);
+      } else if (a.origin === location.origin) {
+        if (/^\/(packages|paquetes)\//.test(a.pathname)) selectTrip(a.pathname);
+        if (/^\/contacto?$/.test(a.pathname) && a.search) quoteRequested();
+      } else if (a.relList.contains("sponsored")) {
+        trackEvent("affiliate_click", { partner_domain: a.hostname });
+      }
     };
-    document.addEventListener("click", handleClick);
-    return () => document.removeEventListener("click", handleClick);
+    document.addEventListener("click", handleClick, true);
+    return () => document.removeEventListener("click", handleClick, true);
   }, []);
   useEffect(() => {
     if (previousPath.current !== pathname) {

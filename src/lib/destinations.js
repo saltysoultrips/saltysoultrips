@@ -9,6 +9,8 @@ import {
   activePackage,
 } from "./routes";
 
+export const GUIDE_INDEX = `_id,showOnWeb,slug,slug_en,name,name_en,matchTerms,
+  intro,intro_en,"about_en":about_en[0...1]`;
 export const DESTINATION_FIELDS = `_id, _updatedAt, showOnWeb, slug, slug_en, name, name_en,
   title, title_en, heroImage, matchTerms, region, continent, intro, intro_en, about, about_en,
   highlights, tips, tips_en, bestTime, idealDays, idealDays_en, budget, budget_en,
@@ -38,7 +40,7 @@ let liveDestinationsPromise;
 /** Published destinations (cached for the session). */
 export function fetchLiveDestinations() {
   liveDestinationsPromise ??= client
-    .fetch(`*[_type == "destination" && showOnWeb == true]{${DESTINATION_FIELDS}}`)
+    .fetch(`*[_type == "destination" && showOnWeb == true]{${GUIDE_INDEX}}`)
     .then((list) => list.filter(isLiveDestination))
     .catch(() => {
       liveDestinationsPromise = undefined;

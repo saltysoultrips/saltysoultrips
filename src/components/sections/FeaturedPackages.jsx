@@ -25,7 +25,7 @@ export default function FeaturedPackages() {
             slug, slug_en, title, title_en, "content_en": content_en[0...1]
           },
           "guides": *[_type == "destination" && showOnWeb && defined(slug.current) && defined(intro)] | order(_createdAt desc){
-            showOnWeb, slug, slug_en, name, name_en, intro, intro_en, about_en
+            showOnWeb, slug, slug_en, name, name_en, intro, intro_en, "about_en":about_en[0...1]
           },
           "trips": *[_type == "package" && defined(slug.current) && ${activePackage()}] | order(_createdAt desc, slug.current asc) {
           "translated": defined(title_en) && defined(longDescription_en),

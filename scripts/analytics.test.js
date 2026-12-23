@@ -1,0 +1,33 @@
+﻿import { test } from "node:test";
+import assert from "node:assert/strict";
+import { applyAnalyticsConsent, trackEvent, trackPageView, quoteRequested, selectTrip } from "../src/lib/analytics.js";
+
+test("analytics respects consent and attributes quotes without transmitting form values", () => {
+  let allowed = false;
+  globalThis.window = {};
+  globalThis.location = { origin: "https://www.saltysoultrips.com", pathname:"/paquetes/aragon", search:"?email=private" };
+  globalThis.localStorage = { getItem: () => JSON.stringify({ analytics: allowed }) };
+  globalThis.document = { referrer: "https://example.com/?name=private", createElement:()=>({}), head:{append(){}} };
+  applyAnalyticsConsent(false);
+  trackEvent("contact_click");
+  assert.equal(window.dataLayer, undefined);
+  allowed = true;
+  applyAnalyticsConsent(true);
+  trackPageView();
+  selectTrip("/packages/another");
+  quoteRequested();
+  location.pathname = "/contacto";
+  trackPageView();
+  trackEvent("generate_lead", { method:"form" });
+  location.pathname = "/destinations/travel-to-london";
+  trackPageView();
+  const events = window.dataLayer.filter(args => args[0] === "event");
+  assert.deepEqual(events.map(a=>a[1]),["page_view","view_item","select_item","request_quote","page_view","generate_lead","page_view","view_destination"]);
+  assert.equal(events[5][2].trip_slug,"aragon");
+  assert.equal(events[7][2].trip_slug,"travel-to-london");
+  assert(!JSON.stringify(window.dataLayer).includes("private"));
+  allowed = false;
+  applyAnalyticsConsent(false);
+  trackEvent("generate_lead");
+  assert.equal(window.dataLayer.filter(a=>a[0]==="event").length,events.length);
+});

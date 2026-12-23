@@ -17,7 +17,7 @@ export default function BlogList() {
   React.useEffect(() => {
     const fetchPosts = async () => {
       try {
-        const query = `*[_type == "post"] | order(date desc)`;
+        const query = `*[_type == "post"] | order(date desc){_id,slug,slug_en,title,title_en,coverImage,date,excerpt,excerpt_en,"content_en":content_en[0...1]}`;
         const data = await client.fetch(query);
         setBlogPosts(data);
       } catch (error) {
@@ -86,6 +86,16 @@ export default function BlogList() {
                 : "Inspiración, historias y secretos para tu próxima gran aventura."}
             </p>
           </div>
+
+          <aside className="mb-10 rounded-2xl bg-white border border-sand-200 p-6">
+            <h2 className="font-serif text-2xl mb-4">{lang === "en" ? "Start planning" : "Empieza a preparar tu viaje"}</h2>
+            <div className="flex flex-wrap gap-5 underline underline-offset-4">
+              <Link to={lang === "en" ? "/en/trip-planner" : "/planificador-de-viaje"}>{lang === "en" ? "Budget calculator" : "Calculadora de presupuesto"}</Link>
+              <Link to={lang === "en" ? "/en/about-angela" : "/sobre-angela"}>{lang === "en" ? "Meet Ángela" : "Conoce a Ángela"}</Link>
+              {visiblePosts.filter(p => p.slug.current.startsWith("12-meses-")).slice(0,1).map(p =>
+                <Link key={p._id} to={postPath(p,lang)}>{lang === "en" ? "Where to go by month" : "Dónde viajar mes a mes"}</Link>)}
+            </div>
+          </aside>
 
           {visiblePosts.length === 0 ? (
             <div className="text-center py-20 text-brand-dark/60">

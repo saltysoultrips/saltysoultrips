@@ -11,7 +11,7 @@ import {
   isLiveDestination,
   hasEnglishDestination,
 } from "../lib/routes";
-import { DESTINATION_FIELDS, pickLang, esPrep } from "../lib/destinations";
+import { GUIDE_INDEX, pickLang, esPrep } from "../lib/destinations";
 import { Breadcrumbs, breadcrumbSchema, homeCrumb, SITE } from "../lib/schema";
 
 export default function DestinationsPage() {
@@ -25,7 +25,7 @@ export default function DestinationsPage() {
   React.useEffect(() => {
     let active = true;
     client
-      .fetch(`*[_type == "destination" && showOnWeb == true] | order(name asc){${DESTINATION_FIELDS}}`)
+      .fetch(`*[_type == "destination" && showOnWeb == true] | order(name asc){${GUIDE_INDEX},continent,title,title_en,heroImage}`)
       .then((data) => active && setDestinations(data.filter(isLiveDestination)))
       .catch(() => active && setDestinations([]));
     return () => {

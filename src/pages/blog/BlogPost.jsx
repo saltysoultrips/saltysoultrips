@@ -256,7 +256,7 @@ export default function BlogPost() {
     dateModified: post._updatedAt || post.date,
     inLanguage: lang,
     mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
-    author: [AUTHOR],
+    author: [{ ...AUTHOR, url: SITE + (lang === "en" ? "/en/about-angela" : "/sobre-angela") }],
     publisher: {
       "@type": "Organization",
       "@id": ORG_ID,
@@ -330,9 +330,7 @@ export default function BlogPost() {
             </div>
 
             <p className="text-sm text-brand-dark/60 mb-4">
-              {lang === "en"
-                ? "By Ángela · SaltySoulTrips"
-                : "Por Ángela · SaltySoulTrips"}
+              {lang === "en" ? "By " : "Por "}<Link className="underline" to={lang === "en" ? "/en/about-angela" : "/sobre-angela"}>Ángela</Link> · SaltySoulTrips
             </p>
             <h1 className="text-4xl md:text-5xl font-serif text-brand-dark mb-8 leading-tight">
               {displayTitle}
@@ -405,6 +403,9 @@ export default function BlogPost() {
                 </div>
               )}
               <div className="flex flex-wrap gap-6 underline">
+                <Link to={lang === "en" ? "/en/trip-planner" : "/planificador-de-viaje"}>
+                  {lang === "en" ? "Calculate your budget" : "Calcula tu presupuesto"}
+                </Link>
                 <Link to={lang === "en" ? "/packages" : "/paquetes"}>
                   {lang === "en" ? "Explore our trips" : "Ver nuestros viajes"}
                 </Link>

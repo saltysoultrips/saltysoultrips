@@ -19,6 +19,7 @@ import Analytics from "./components/Analytics";
 import DeferredChat from "./components/DeferredChat";
 
 // Lazy load new pages
+const Resources = lazy(() => import("./pages/Resources"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 const PackagesPage = lazy(() => import("./pages/PackagesPage"));
 const PackageDetailPage = lazy(() => import("./pages/PackageDetailPage"));
@@ -158,7 +159,9 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/en" element={<HomePage />} />
 
-        {/* New Multi-page Routes */}
+        {["/planificador-de-viaje", "/en/trip-planner", "/sobre-angela", "/en/about-angela"].map(path =>
+          <Route key={path} path={path} element={<Resources />} />
+        )}
 
         <Route
           path="/descuentos"

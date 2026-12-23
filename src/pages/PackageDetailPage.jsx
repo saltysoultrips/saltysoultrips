@@ -1,3 +1,4 @@
+import { quoteRequested } from "../lib/analytics";
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -145,7 +146,7 @@ export default function PackageDetailPage() {
     return pkg[field] || "";
   };
 
-  const getPackageImage = (w = 2400, q = 80) =>
+  const getPackageImage = (w = 2400, q = 73) =>
     pkg?.image ? urlFor(pkg.image).width(w).quality(q).auto("format").url() : "";
   const getFlyerImage = (w = 2400, q = 80) =>
     pkg?.flyerImage
@@ -251,6 +252,7 @@ export default function PackageDetailPage() {
   };
 
   const handleQuoteClick = () => {
+    quoteRequested();
     navigate(
       `/${isEn ? "contact" : "contacto"}?package=${encodeURIComponent(slug)}&destination=${encodeURIComponent(getPackageText("title"))}`,
     );
@@ -294,7 +296,12 @@ export default function PackageDetailPage() {
       path: `/${isEn ? "packages" : "paquetes"}/${slug}`,
     },
   ];
+  const pageUrl = crumbs[2].path;
+  const canonical = "https://www.saltysoultrips.com" + pageUrl;
   const productSchema = {
+    "@id": canonical + "#product",
+    url: canonical,
+    sku: slug,
     "@context": "https://schema.org",
     "@type": "Product",
     name: getPackageText("title"),
@@ -307,7 +314,7 @@ export default function PackageDetailPage() {
             "@type": "Offer",
             price: seo.price,
             priceCurrency: "EUR",
-            availability: "https://schema.org/InStock",
+            "@id": canonical + "#offer",
             ...(pkg.validUntil ? { priceValidUntil: pkg.validUntil } : {}),
             url: `https://www.saltysoultrips.com/${isEn ? "packages" : "paquetes"}/${slug}`,
             seller: { "@id": ORG_ID },
@@ -315,7 +322,19 @@ export default function PackageDetailPage() {
         }
       : {}),
   };
-  const schemaData = [productSchema, breadcrumbSchema(crumbs)];
+  const trip = {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    "@id": canonical + "#trip",
+    name: getPackageText("title"),
+    url: canonical,
+    description: seoDesc,
+    image: ogImage,
+    provider: { "@type": "TravelAgency", "@id": ORG_ID, name: "SaltySoulTrips" },
+    ...(productSchema.offers && { offers: { "@id": canonical + "#offer" } }),
+    ...(packageCountries.length && { itinerary: packageCountries.map(name => ({ "@type": "Place", name })) }),
+  };
+  const schemaData = [productSchema, trip, breadcrumbSchema(crumbs)];
 
   return (
     <div className="font-sans antialiased text-brand-dark bg-sand-100 min-h-screen flex flex-col">
@@ -407,6 +426,21 @@ export default function PackageDetailPage() {
                 )}
               </div>
 
+              <aside className="mb-9 rounded-2xl bg-white border border-sand-200 p-6 text-brand-dark">
+                <h2 className="font-serif text-2xl mb-3">{isEn ? "Leaving from another city?" : "¿Sales desde otra ciudad?"}</h2>
+                <p className="leading-relaxed">{isEn
+                  ? "We can adapt the trip from anywhere in Spain. The advertised price applies to the departure and conditions shown. Changing connections, dates or hotels may change the total."
+                  : "Adaptamos el viaje desde cualquier punto de España. El precio anunciado corresponde a la salida y condiciones indicadas. Cambiar las conexiones, las fechas o el alojamiento puede modificar el importe."}</p>
+                <details className="mt-4 border-t border-sand-200 pt-4">
+                  <summary className="font-semibold cursor-pointer">{isEn ? "What should I include in my request?" : "¿Qué datos envío para personalizar el viaje?"}</summary>
+                  <p className="mt-2">{isEn ? "Tell us your departure city, dates, number of travellers and which visits matter most. We’ll confirm connections and availability before booking." : "Indica tu ciudad, fechas, número de viajeros y qué visitas son imprescindibles para ti. Antes de reservar, confirmaremos conexiones y disponibilidad."}</p>
+                </details>
+                {pkg.validUntil && <details className="mt-3">
+                  <summary className="font-semibold cursor-pointer">{isEn ? "When does this offer end?" : "¿Hasta cuándo está vigente esta propuesta?"}</summary>
+                  <p className="mt-2">{isEn ? "Visible through " : "Vigente hasta el "}{new Date(pkg.validUntil + "T12:00:00Z").toLocaleDateString(isEn ? "en-GB" : "es-ES", { dateStyle: "long", timeZone: "Europe/Madrid" })}{isEn ? ". Ask us to confirm the exact departures and available places." : ". Consulta las fechas exactas de salida y las plazas disponibles."}</p>
+                </details>}
+                <button onClick={handleQuoteClick} className="mt-5 underline underline-offset-4 font-semibold">{isEn ? "Get a quote from my city" : "Pedir precio desde mi ciudad"} →</button>
+              </aside>
               {/* Grid Layout for Content and Flyer */}
               <div
                 className={`grid grid-cols-1 ${pkg.flyerImage ? "lg:grid-cols-2 gap-12 items-start" : ""} mb-12`}

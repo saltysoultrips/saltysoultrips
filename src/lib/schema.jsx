@@ -9,11 +9,7 @@ export const AUTHOR = {
   name: "Ángela",
   jobTitle: "Diseñadora de viajes",
   worksFor: { "@id": ORG_ID },
-  url: SITE,
-  sameAs: [
-    "https://www.instagram.com/saltysoultrips/",
-    "https://www.tiktok.com/@saltysoultrips",
-  ],
+  url: SITE + "/sobre-angela",
 };
 
 export function organizationSchema(language = "es") {
@@ -31,9 +27,9 @@ export function organizationSchema(language = "es") {
       : "Viajes a medida diseñados para ti: itinerarios personalizados, alojamientos y actividades a cualquier destino.",
     email: "saltysoultrips@gmail.com",
     telephone: "+34611794842",
-    priceRange: "$$",
+    areaServed: { "@type": "Country", name: en ? "Spain" : "España" },
     knowsLanguage: ["es", "en"],
-    founder: { "@id": AUTHOR["@id"], "@type": "Person", name: AUTHOR.name },
+    member: { "@id": AUTHOR["@id"], "@type": "Person", name: AUTHOR.name },
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
@@ -41,7 +37,7 @@ export function organizationSchema(language = "es") {
       telephone: "+34611794842",
       availableLanguage: ["Spanish", "English"],
     },
-    sameAs: AUTHOR.sameAs,
+    sameAs: ["https://www.instagram.com/saltysoultrips/", "https://www.tiktok.com/@saltysoultrips"],
   };
 }
 
